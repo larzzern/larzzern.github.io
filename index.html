@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Den offisielle nettsiden til St. Somnium, en moderne by på Minecraft-serveren Skogliv.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 38' shape-rendering='crispEdges'%3E%3Crect width='20' height='38' fill='%23e1aa27'/%3E%3Cpath d='M3 3h4v16H3zM13 3h4v16h-4z' fill='%238a1010'/%3E%3Cpath d='M3 20h4v15H3zM13 20h4v15h-4z' fill='%23efeee9'/%3E%3C/svg%3E">
+<title>St. Somnium</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE formal – an official government portal
+   IDEA a national e-government portal: utility bar, emblem header, search-first hero, service catalogue, leader's office, feedback, heavy footer
+   PICTURE wide skyline of St. Somnium in sand and gold tones behind the search hero, the prince's tower crowned
+   COLOUR white, warm sand #f9f7ed, gold #b68a35, charcoal ink #232528
+   TYPE Alexandria display + Roboto text
+   LAYOUT laptop: utility bar, header, hero with search over skyline, 3-col services, 2-col prince, feedback strip, 4-col footer; phone: stacked */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#141518);
+--ink:light-dark(#232528,#eceae3);
+--soft:light-dark(#5f646d,#a9aab0);
+--line:light-dark(#e1e3e5,#2c2e33);
+--sand:light-dark(#f9f7ed,#1c1d21);
+--gold:light-dark(#b68a35,#d7b06a);
+--golddk:light-dark(#8a6420,#e8c98c);
+--goldbg:light-dark(#f2ead6,#2b2519);
+--card:light-dark(#ffffff,#1b1c20);
+--red:light-dark(#7a1111,#d96a5c)}
+.flag{display:block;image-rendering:pixelated;flex:none}
+.btn{display:inline-block;background:var(--red);color:#fff;text-decoration:none;font-weight:500;padding:12px 22px;border-radius:6px}
+.btn:hover{filter:brightness(1.15)}
+.emb-hero .in{padding-block:clamp(28px,4vw,56px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.emb-hero .lab{color:var(--red);font-weight:500}
+.emb-hero h1{margin-top:6px}
+.scene{border-radius:8px;overflow:hidden;border:1px solid var(--line);aspect-ratio:400/260}
+.scene svg{display:block;width:100%;height:100%}
+.photo{margin:0;background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.photo img{display:block;width:100%;height:auto;max-height:560px;object-fit:cover}
+.photo figcaption{padding:10px 14px;font-size:.8125rem;color:var(--soft)}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;background:var(--card);border:1px solid var(--line);border-radius:8px}
+.facts div{padding:16px 20px;border-bottom:1px solid var(--line)}
+.facts dt{color:var(--soft);font-size:.8125rem}
+.facts dd{margin:2px 0 0;font-weight:500}
+.back{display:inline-block;margin-top:24px;color:var(--golddk);text-decoration:none;font-weight:500}
+.coord{display:inline-flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin:4px 0 20px}
+.coord small{display:block;color:var(--soft);font-size:.8125rem}
+.coord b{font:600 1.25rem Alexandria,sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ghost{background:none;border:1px solid var(--line);color:var(--ink);font:500 .875rem Roboto,sans-serif;padding:8px 14px;border-radius:6px;cursor:pointer}
+.ghost:hover{border-color:var(--gold)}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn2{display:inline-block;color:var(--golddk);font-weight:500;text-decoration:none;padding:12px 6px}
+.iso{background:linear-gradient(#bfe3ff,#eaf6ff);border:1px solid var(--line);border-radius:8px;overflow:hidden;aspect-ratio:4/3}
+.iso svg{display:block;width:100%;height:100%}
+.ares{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--soft);border-radius:8px;padding:20px 22px;animation:enter .35s cubic-bezier(.2,.8,.2,1) both}
+.ares.ok{border-left-color:var(--red)}
+.ares small{color:var(--soft);font-size:.8125rem}
+.ares h3{font-size:1.375rem;margin:4px 0 8px}
+.ares p{margin:0 0 16px;color:var(--soft)}
+.adr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:0 0 18px}
+.vei{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(20px,4vw,56px);align-items:start}
+.veiadr{color:var(--soft);margin:8px 0 0}.veiadr b{color:var(--ink)}
+.steps{list-style:none;counter-reset:st;margin:0;padding:0;display:grid;gap:12px}
+.steps li{counter-increment:st;display:grid;grid-template-columns:36px minmax(0,1fr);gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.steps li::before{content:counter(st);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--red);color:#fff;font:600 1rem Alexandria,sans-serif}
+.steps code{background:var(--goldbg);color:var(--golddk);padding:2px 8px;border-radius:4px;font:600 .95em ui-monospace,Menlo,monospace;white-space:nowrap}
+@media(max-width:760px){.vei{grid-template-columns:minmax(0,1fr)}}
+.gres{display:none;max-width:620px;margin-top:8px;background:var(--card);border:1px solid var(--line);border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.08);padding:6px;max-height:420px;overflow:auto;animation:enter .25s ease both}
+.gres.on{display:block}
+.gg h4{margin:8px 10px 4px;font:600 .75rem Roboto,sans-serif;color:var(--soft)}
+.gr{display:grid;gap:2px;padding:9px 10px;border-radius:6px;text-decoration:none;transition:background-color .2s ease}
+.gr:hover,.gr:focus{background:var(--goldbg);outline:none}
+.gr b{font-weight:500}.gr span{font-size:.8125rem;color:var(--soft)}
+.btn.discord{background:#5865f2}
+.snart{display:grid;gap:4px;background:var(--sand);border:1px dashed var(--gold);border-radius:8px;padding:22px 24px}
+.snart b{font:600 1.125rem Alexandria,sans-serif}.snart span{color:var(--soft)}
+.valg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.valg button{background:var(--card);border:2px solid var(--line);border-radius:8px;padding:14px 16px;text-align:left;font:500 1rem Roboto,sans-serif;color:var(--ink);cursor:pointer;transition:border-color .2s ease,background-color .2s ease}
+.valg button:hover{border-color:var(--gold)}
+.valg button[aria-selected=true]{border-color:var(--red);background:var(--goldbg)}
+.valgbox{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:22px 24px}
+.valgbox>p{margin:0 0 16px}
+.valgbox .steps{margin-bottom:18px}
+.info{background:var(--sand);border-radius:8px;padding:16px 18px;margin-bottom:16px}
+.info p{margin:6px 0 0;color:var(--soft)}
+.fee{display:flex;align-items:baseline;gap:12px;margin-bottom:8px}
+.fee span{color:var(--soft)}.fee b{font:600 1.75rem Alexandria,sans-serif;color:var(--red)}
+@media(max-width:700px){.valg{grid-template-columns:minmax(0,1fr)}}
+.steps .cp{padding:4px 10px;font-size:.8125rem;margin-left:6px;vertical-align:middle}
+.gnone{margin:4px 10px 10px;color:var(--soft);font-size:.875rem}
+.cmd{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--card);border:2px solid var(--gold);border-radius:8px;padding:12px 14px;max-width:520px}
+.cmd code{flex:1;font:600 1.125rem ui-monospace,Menlo,monospace;color:var(--ink);overflow-wrap:anywhere}
+.ombilde img{max-height:560px;object-position:center 75%}
+.emb-hero .in.fyr{grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr)}
+.fyr .photo img{max-height:620px}
+@media(max-width:760px){.emb-hero .in.fyr{grid-template-columns:minmax(0,1fr)}}
+.s .ic.flagic{background:none;width:auto;height:auto;place-items:start;border-radius:0}
+.s .ic.flagic svg.flag{width:24px;height:46px;stroke:none}
+.hostflags{display:flex;align-items:end;gap:10px;margin-bottom:14px;color:var(--soft);font-size:.875rem}
+.hostflags .flag{width:28px;height:54px}
+.inne{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:760px){.inne{grid-template-columns:minmax(0,1fr)}}
+.adr div{background:var(--sand);border-radius:6px;padding:12px 14px}
+.adr dt{color:var(--soft);font-size:.8125rem}
+.adr dd{margin:2px 0 0;font-weight:500}
+.kart-top{display:flex;align-items:end;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;margin-bottom:20px}
+.mapframe{position:relative;border:3px solid var(--gold);border-radius:10px;overflow:hidden;background:var(--card);height:clamp(440px,72vh,800px);box-shadow:0 6px 24px rgba(0,0,0,.1)}
+.mapframe iframe{position:relative;z-index:1;display:block;width:100%;height:100%;border:0;background:transparent}
+.mapmsg{position:absolute;inset:0;display:grid;place-content:center;gap:6px;text-align:center;padding:24px;color:var(--soft)}
+.mapmsg b{color:var(--ink);font:600 1.25rem Alexandria,sans-serif}
+@media(max-width:760px){.emb-hero .in{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:minmax(0,1fr)}}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 Roboto,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Alexandria,Roboto,sans-serif;line-height:1.15;letter-spacing:-.01em;margin:0;font-weight:600}
+a{color:inherit}
+.wrap{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(40px,5vw,72px)}
+.util{background:light-dark(#5a0c0c,#2a0909);color:#e6e2d6;font-size:.8125rem;padding-top:env(safe-area-inset-top,0px)}
+.util .in{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;min-height:38px}
+.util button{background:none;border:1px solid #55585e;color:#e6e2d6;font:inherit;padding:3px 10px;cursor:pointer;border-radius:4px}
+.util button:hover,.util button[aria-pressed=true]{border-color:#d7b06a;color:#d7b06a}
+header.main{border-bottom:1px solid var(--line);background:var(--bg)}
+header.main .in{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-block:14px}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none}
+.brand .flag{width:26px;height:52px}
+.brand b{display:block;font-family:Alexandria,sans-serif;font-size:1.25rem;line-height:1.1}
+.brand small{color:var(--soft);font-size:.8125rem}
+.mnav{display:flex;gap:4px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+.mnav a{position:relative;display:block;text-decoration:none;font-weight:500;padding:10px 14px;border-radius:6px;transition:background-color .25s ease,color .25s ease,transform .15s ease}
+.mnav a::after{content:"";position:absolute;left:14px;right:14px;bottom:4px;height:2px;background:var(--red);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.mnav a:hover{background:var(--goldbg);color:var(--golddk)}
+.mnav a:hover::after,.mnav a[aria-current]::after{transform:scaleX(1)}
+.mnav a[aria-current]{color:var(--red)}
+.mnav a:active,.btn:active,.s .meta a:active,.tabs button:active,.quick button:active{transform:scale(.96)}
+html{scroll-behavior:smooth}
+section[id]{scroll-margin-top:16px}
+@media(min-width:761px){header.main{position:sticky;top:0;z-index:10;transition:box-shadow .3s ease}header.main.stuck{box-shadow:0 2px 12px rgba(0,0,0,.08)}section[id]{scroll-margin-top:96px}}
+.enter{animation:enter .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.tabs button,.quick button,.s,.btn,.s .meta a{transition:background-color .25s ease,border-color .25s ease,color .25s ease,transform .15s ease,box-shadow .25s ease}
+.s:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.07)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+.crumb{font-size:.8125rem;color:var(--soft);padding-block:10px;background:var(--sand)}
+.crumb a{color:var(--golddk);text-decoration:none}
+.hero{position:relative;background:var(--sand);overflow:hidden}
+.hero .in{position:relative;z-index:1;padding-block:clamp(36px,5vw,64px) clamp(150px,20vw,230px)}
+.hero h1{font-size:clamp(32px,4.6vw,50px);max-width:18ch}
+.hero p{color:var(--soft);font-size:1.0625rem;max-width:54ch;margin:12px 0 22px}
+.search{display:flex;max-width:620px;background:var(--card);border:1px solid var(--line);border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.06);overflow:hidden}
+.search input{flex:1;border:0;background:none;color:var(--ink);font:16px Roboto,sans-serif;padding:14px 16px;outline:none}
+.search button{background:var(--gold);color:#fff;border:0;font:600 15px Roboto,sans-serif;padding:0 22px;cursor:pointer}
+.search:focus-within{border-color:var(--gold)}
+.quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;font-size:.875rem}
+.quick button{background:var(--card);border:1px solid var(--line);color:var(--ink);border-radius:20px;padding:6px 14px;font:inherit;cursor:pointer}
+.quick button:hover{border-color:var(--gold);color:var(--golddk)}
+.fig{position:absolute;left:0;right:0;bottom:0;height:clamp(140px,19vw,220px)}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sechead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+h2{font-size:clamp(26px,3vw,34px)}
+.sechead p{margin:6px 0 0;color:var(--soft)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{background:none;border:1px solid var(--line);color:var(--ink);font:500 .875rem Roboto,sans-serif;padding:8px 14px;border-radius:6px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#fff}
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.s{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:22px;display:flex;flex-direction:column;gap:10px;transition:border-color .15s}
+.s:hover{border-color:var(--gold)}
+.s .ic{width:44px;height:44px;border-radius:8px;background:var(--goldbg);display:grid;place-items:center}
+.s .ic svg{width:24px;height:24px;stroke:var(--golddk);fill:none;stroke-width:1.8}
+.s h3{font-size:1.125rem}
+.s p{margin:0;color:var(--soft);font-size:.9375rem;flex:1}
+.s .meta{display:flex;justify-content:space-between;align-items:center;font-size:.8125rem;color:var(--soft);border-top:1px solid var(--line);padding-top:10px}
+.s .meta a{color:var(--golddk);font-weight:500;text-decoration:none}
+.empty{grid-column:1/-1;padding:28px;text-align:center;color:var(--soft);border:1px dashed var(--line);border-radius:8px}
+.note{font-size:.8125rem;color:var(--soft);margin-top:14px}
+.office{background:var(--sand)}
+.og{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.portrait{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:28px;text-align:center}
+.portrait .flag{width:120px;height:240px;margin:0 auto}
+.portrait b{display:block;font-family:Alexandria,sans-serif;font-size:1.25rem;margin-top:12px}
+.portrait span{color:var(--golddk);font-size:.875rem}
+.og .lab{color:var(--red);font-weight:500;font-size:.9375rem}
+.og h2{margin:6px 0 14px}
+.og p{color:var(--soft);max-width:62ch}
+blockquote{margin:22px 0 0;padding:18px 22px;background:var(--card);border-inline-start:4px solid var(--red);border-radius:0 8px 8px 0;font-size:1.0625rem}
+blockquote cite{display:block;font-style:normal;color:var(--soft);font-size:.875rem;margin-top:8px}
+.vals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.v{border-top:3px solid var(--red);padding-top:14px}
+.v h3{font-size:1.0625rem;margin-bottom:6px}
+.v p{margin:0;color:var(--soft);font-size:.9375rem}
+footer{background:light-dark(#232528,#0b0c0e);color:#c9c6bd;font-size:.875rem;padding-bottom:env(safe-area-inset-bottom,0px)}
+.fcols{display:grid;grid-template-columns:1.4fr repeat(3,minmax(0,1fr));gap:28px;padding-block:44px}
+footer h4{color:#fff;font:600 .9375rem Alexandria,sans-serif;margin:0 0 12px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+footer a{text-decoration:none}
+footer a:hover{color:#d7b06a}
+.fbot{border-top:1px solid #3a3d42;padding-block:16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.8125rem}
+@media(max-width:900px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}.fcols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.svc,.vals,.og{grid-template-columns:minmax(0,1fr)}.mnav a{padding:8px 10px}.search button{padding:0 16px}.portrait{display:flex;align-items:center;gap:18px;text-align:left;padding:18px}.portrait .flag{width:60px;height:120px;margin:0}}
+@media(max-width:420px){.fcols{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+<div class="util wrap"><div class="in">
+  <span>Den offisielle nettsiden til St. Somnium, en by i Skogliv</span>
+</div></div>
+
+<header class="main wrap"><div class="in">
+  <a class="brand" href="#top">
+    <svg class="flag" data-flag aria-hidden="true"></svg>
+    <span><b>St. Somnium</b><small>En by i Skogliv</small></span>
+  </a>
+  <ul class="mnav"><li><a href="#om">Om byen</a></li><li><a href="#tjenester">Tjenester</a></li><li><a href="#radhuset">Rådhuset</a></li><li><a href="#ambassader">Ambassader</a></li><li><a href="#kart">Kart</a></li><li><a href="#regler">Regler</a></li><li><a href="#kontakt">Kontakt</a></li></ul>
+</div></header>
+
+<div class="crumb wrap" data-home><div class="in"><a href="#top">Hjem</a> › St. Somnium</div></div>
+
+<div id="emb" hidden></div>
+
+<section class="hero wrap" id="top" data-home>
+  <div class="in">
+    <h1>Velkommen til den offisielle portalen for St. Somnium</h1>
+    <p>Finn informasjon og tjenester for innbyggere og besøkende i St. Somnium, en moderne by på Minecraft-serveren Skogliv, styrt av Fyrste larzzern.</p>
+    <form class="search" id="sform" role="search">
+      <input id="q" type="search" placeholder="Søk etter tjenester, ambassader eller byer" aria-label="Søk etter tjenester, ambassader eller byer" autocomplete="off">
+      <button type="submit">Søk</button>
+    </form>
+    <div class="gres" id="gres" aria-live="polite"></div>
+    <div class="quick" id="gquick"><span style="align-self:center;color:var(--soft)">Populært:</span>
+      <button data-q="Kjøp eiendom">Kjøp eiendom</button><button data-q="Ambassade">Ambassade</button><button data-q="Skaff borgerskap">Skaff borgerskap</button>
+    </div>
+  </div>
+  <div class="fig" id="sky"><svg role="img" aria-label="Skyline av St. Somnium med fyrstens kronede tårn"></svg></div>
+</section>
+
+<main data-home>
+  <section class="band wrap" id="tjenester"><div class="in">
+    <div class="sechead">
+      <div><h2>Tjenester</h2><p id="count">Alle tjenester i St. Somnium</p></div>
+      <div class="tabs" id="tabs">
+        <button data-c="alle" aria-pressed="true">Alle</button><button data-c="innbyggere" aria-pressed="false">Innbyggere</button><button data-c="besokende" aria-pressed="false">Besøkende</button>
+      </div>
+    </div>
+    <div class="svc" id="svc"></div>
+  </div></section>
+
+  <section class="band wrap office" id="radhus-intro"><div class="in og">
+    <figure class="photo"><img src="radhus-ute.webp" alt="Rådhuset i St. Somnium sett utenfra" width="723" height="405" loading="lazy"><figcaption>Rådhuset i St. Somnium</figcaption></figure>
+    <div>
+      <span class="lab">Rådhuset</span>
+      <h2>Rådhuset i St. Somnium</h2>
+      <p>St. Somniums rådhus ligger sentralt på Hovedøya. Her ligger kontor til St. Somniums arbeidere, og har et utsiktspunkt åpent for alle.</p>
+      <blockquote>«Velkommen til St. Somnium. Vær snille mot hverandre og ta vare på byen.»<cite>Fyrste larzzern</cite></blockquote>
+      <a class="btn" href="#radhuset" style="margin-top:20px">Gå til Rådhuset ›</a>
+    </div>
+  </div></section>
+
+  <section class="band wrap" id="ambassader"><div class="in">
+    <div class="sechead"><div><h2>Ambassader</h2><p>St. Somniums ambassader i andre byer</p></div></div>
+    <div class="svc">
+      <article class="s"><div class="ic"><svg viewBox="0 0 24 24" style="width:24px;height:24px;stroke:var(--golddk);fill:none;stroke-width:1.8"><path d="M12 3l-6 9h4l-5 7h14l-5-7h4zM12 19v3"/></svg></div><h3>Ambassaden i Skogholm</h3><p>St. Somniums ambassade i Skogholm.</p><div class="meta"><span>Skogholm</span><a href="#skogholm">Åpne siden ›</a></div></article>
+      <article class="s"><div class="ic flagic"><svg class="flag" data-flag="sv" role="img" aria-label="Sommervalleys flagg"></svg></div><h3>Ambassaden i Sommervalley</h3><p>St. Somniums ambassade i Sommervalley.</p><div class="meta"><span>Sommervalley</span><a href="#sommervalley">Åpne siden ›</a></div></article>
+      <article class="s"><div class="ic"><svg viewBox="0 0 24 24" style="width:24px;height:24px;stroke:var(--golddk);fill:none;stroke-width:1.8"><path d="M5 21V4M5 4h12l-2 4 2 4H5"/></svg></div><h3>Åpne en ambassade</h3><p>Representerer du en annen by? Send St. Somniums ledelse en melding, så avtaler vi.</p><div class="meta"><span>Behandles på Rådhuset</span><a href="#kontakt">Søk ›</a></div></article>
+    </div>
+  </div></section>
+
+  <section class="band wrap" id="regler"><div class="in">
+    <div class="sechead"><div><h2>Byens regler</h2><p>Gjelder for alle innbyggere og besøkende</p></div></div>
+    <div class="snart"><b>Byreglene kommer snart</b><span>Reglene for St. Somnium blir lagt ut her så snart de er klare.</span></div>
+  </div></section>
+
+</main>
+
+<footer class="wrap"><div class="in">
+  <div class="fcols">
+    <div><svg class="flag" data-flag aria-hidden="true" style="width:22px;height:44px;margin-bottom:12px"></svg><h4>St. Somnium</h4><p style="margin:0;max-width:34ch">Den offisielle nettsiden for St. Somnium, en moderne by på Minecraft-serveren Skogliv.</p></div>
+    <div><h4>Om</h4><ul><li><a href="#radhuset">Rådhuset</a></li><li><a href="#ambassader">Ambassader</a></li><li><a href="#kart">Kart</a></li><li><a href="#regler">Byens regler</a></li></ul></div>
+    <div><h4>Tjenester</h4><ul><li><a href="#innbyggere">Innbyggere</a></li><li><a href="#besokende">Besøkende</a></li><li><a href="#besok">Besøk byen</a></li><li><a href="#ansvar">Ansvarlig ambassade</a></li></ul></div>
+    <div><h4>Kontakt</h4><ul><li><a href="#kontakt">Kontakt oss</a></li><li><a href="https://discord.skogliv.no" target="_blank" rel="noopener">Skoglivs Discord</a></li><li><a href="#radhuset">Rådhuset</a></li></ul></div>
+  </div>
+  <div class="fbot"><span>© 2026 St. Somnium</span><span>En by på Minecraft-serveren Skogliv. Ikke en ekte myndighet.</span></div>
+</div></footer>
+
+<script>
+{
+const FLAG=['GGGGGGGGGGGGGGGGGGGG','GGGGGGGGGGGGGGGGGGGG','GGoooooGGGGGGoooooGG','GGoRRRRoGGGGoRRRRoGG','GGoRRRRoGGGGoRRRRoGG','GGoRRRRoGGGGoRRRRoGG','GGoRRRRoGGGGoRRRRoGG','GGoRRRRoGGGGoRRRRoGG','GGoRRRRoGGGGoRRRRoGG','GGoRRRRoGGGGoRRRRoGG','GGoRRRRGGGGGGRRRRoGG','GGoRRRRGGGGGGRRRRoGG','GGoRRRoGGGGGGoRRRoGG','GGoRRRoGGGGGGoRRRoGG','GGoRRoGGGGGGGGoRRoGG','GGoRRoGGGGGGGGoRRoGG','GGoRoGGGGGGGGGGoRoGG','GGoRoGGGGGGGGGGoRoGG','GGGGGGGGGGGGGGGGGGGG','GGGGGGGGGGGGGGGGGGGG','GGGWGGGGGGGGGGGGWGGG','GGGWGGGGGGGGGGGGWGGG','GGGWWGGGGGGGGGGWWGGG','GGGWWGGGGGGGGGGWWGGG','GGGWWWGGGGGGGGWWWGGG','GGGWWWGGGGGGGGWWWGGG','GGGWWWWGGGGGGWWWWGGG','GGGWWWWGGGGGGWWWWGGG','GGGWWWWGGGGGGWWWWGGG','GGGWWWWGGGGGGWWWWGGG','GGGWWWWGGGGGGWWWWGGG','GGGWWWWGGGGGGWWWWGGG','GGGWWWWGGGGGGWWWWGGG','GGGWWWWGGGGGGWWWWGGG','GGGWWWWGGGGGGWWWWGGG','GGGGGGGGGGGGGGGGGGGG','GGGGGGGGGGGGGGGGGGGG','GGGGGGGGGGGGGGGGGGGG'];
+const FC={G:'#e1aa27',o:'#bf8418',R:'#8a1010',W:'#efeee9'};
+const flagRects=(ox,oy,p,F=FLAG,C=FC)=>F.map((row,y)=>[...row].map((c,x)=>`<rect x="${ox+x*p}" y="${oy+y*p}" width="${p+.3}" height="${p+.3}" fill="${C[c]}"/>`).join('')).join('');
+const SVFLAG=['GGGGGGGGGGGGGGGGGGGG','GGGGGGGGGGGGGGGGGGGG','GGGGGGWGGGGGGWGGGGGG','GGGGGGWGGGGGGWGGGGGG','WGGGGWWWGGGGWWWGGGGW','WGGGGWWWGGGGWWWGGGGW','WWGGWWWWWGGWWWWWGGWW','WWWWWWWWWWWWWWWWWWWW','WWWWWWWWWTTWWWWWWWWW','WWWWWWWWTTTTWWWWWWWW','WWWWWWWWTTTTWWWWWWWW','WWWWWWWTTTTTTWWWWWWW','WWWWTTWTTTTTTWTTWWWW','WWWTTTTTTTTTTTTTTWWW','WWWWTTTTTGGTTTTTWWWW','WWTWTTTGGGGGGTTTWTWW','WTTTTTGGGGGGGGTTTTTW','WTTTTGGGGGGGGGGTTTTW','WWTTTGGGGGGGGGGTTTWW','WWWTGGGGGGGGGGGGTWWW','WWWTGGGGGGGGGGGGTWWW','WWTTTGGGGGGGGGGTTTWW','WTTTTGGGGGGGGGGTTTTW','WTTTTTGGGGGGGGTTTTTW','WWTWTTTGGGGGGTTTWTWW','WWWWTTTTTGGTTTTTWWWW','WWWTTTTTTTTTTTTTTWWW','WWWWTTWTTTTTTWTTWWWW','WWWWWWWTTTTTTWWWWWWW','WWWWWWWWTTTTWWWWWWWW','WWWWWWWWTTTTWWWWWWWW','WWWWWWWWWTTWWWWWWWWW','WWWWWWWWWWWWWWWWWWWW','WWGGWWWWWGGWWWWWGGWW','WGGGGWWWGGGGWWWGGGGW','WGGGGWWWGGGGWWWGGGGW','GGGGGGWGGGGGGWGGGGGG','GGGGGGWGGGGGGWGGGGGG','GGGGGGGGGGGGGGGGGGGG','GGGGGGGGGGGGGGGGGGGG'];
+const SVC={G:'#e1aa27',W:'#efeee9',T:'#2a9a9e'};
+const paintFlags=root=>root.querySelectorAll('[data-flag]').forEach(x=>{const sv=x.dataset.flag==='sv',F=sv?SVFLAG:FLAG;x.setAttribute('viewBox','0 0 20 '+F.length);x.setAttribute('shape-rendering','crispEdges');x.innerHTML=flagRects(0,0,1,F,sv?SVC:FC);});
+paintFlags(document);
+const icons={
+  home:'<path d="M3 11l9-7 9 7v9H3z"/><path d="M9 20v-6h6v6"/>',
+  build:'<rect x="3" y="10" width="18" height="10"/><path d="M7 10V6h10v4M12 14v2"/>',
+  map:'<path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/>',
+  crown:'<path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z"/>',
+  alert:'<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/>',
+  id:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M14 10h4M14 14h4M6 16h6"/>',
+  search:'<circle cx="10" cy="10" r="6"/><path d="M15 15l6 6"/>'
+};
+const S=[
+  {t:'Hvilken ambassade er ansvarlig for meg?',d:'Søk opp byen din og se hvilken av St. Somniums ambassader som er ansvarlig for deg.',c:['innbyggere','besokende'],i:'search',k:'ambassade ansvarlig by søk',m:'Svar med en gang',h:'#ansvar',a:'Søk opp byen din ›'},
+  {t:'Kjøp eiendom',d:'Kjøp en ferdig eiendom i St. Somnium. Du kan ikke bygge selv, men velge blant eiendommene som er til salgs.',c:['innbyggere'],i:'home',k:'eiendom kjøp hus bolig leilighet tomt',m:'Behandles på Rådhuset'},
+  {t:'Skaff borgerskap',d:'Slik får du borgerskap i St. Somnium. Hvordan avhenger av om du er med i en by fra før.',c:['innbyggere'],i:'id',k:'borgerskap borger skaff innbygger statsborger diplomat',m:'Åpen for alle',h:'#borgerskap',a:'Slik gjør du ›'},
+  {t:'Besøk byen',d:'Kom på besøk til St. Somnium i Skogliv. Én kommando tar deg rett til byen.',c:['besokende'],i:'map',k:'besøk besøke turist spawn town',m:'Åpen for alle',h:'#besok',a:'Slik kommer du hit ›'},
+  {t:'Meld fra om griefing',d:'Si fra hvis noe er ødelagt eller stjålet, så tar fyrsten saken.',c:['innbyggere','besokende'],i:'alert',k:'griefing meld',m:'Rask behandling'},
+  {t:'Møt fyrsten',d:'Be om audiens hos Fyrste larzzern på Rådhuset.',c:['innbyggere','besokende'],i:'crown',k:'fyrsten larzzern audiens',m:'Etter avtale'}
+];
+let cat='alle',q='';
+const grid=document.getElementById('svc'),count=document.getElementById('count');
+function render(){
+  const ql=q.trim().toLowerCase();
+  const list=S.filter(s=>(cat==='alle'||s.c.includes(cat))&&(!ql||(s.t+' '+s.d+' '+s.k).toLowerCase().includes(ql)));
+  grid.innerHTML=list.length?list.map(s=>`<article class="s"><div class="ic"><svg viewBox="0 0 24 24">${icons[s.i]}</svg></div><h3>${s.t}</h3><p>${s.d}</p><div class="meta"><span>${s.m}</span><a href="${s.h||'#kontakt'}">${s.a||'Start tjenesten ›'}</a></div></article>`).join(''):'<div class="empty">Ingen tjenester passet søket ditt. Prøv et annet ord.</div>';
+  count.textContent=ql?`${list.length} treff`:'Alle tjenester i St. Somnium';
+}
+document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;document.querySelectorAll('#tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));render();});
+render();
+
+const E={
+  skogholm:{place:'Skogholm',sky:'#cfe6d8',far:'#7fae86',ground:'#3f7d3a',scene:'skog',img:'skogholm.webp',w:971,h:836,
+    adr:'Riksvei 115, retning øst',pre:'på',vei:['Skriv <code>/warp Skogholm</code>','Gå til høyre helt til du ser St. Somniums flagg på venstre side.']},
+  sommervalley:{place:'Sommervalley',sky:'#ffe7a8',far:'#c9d86a',ground:'#7fb43c',scene:'sol',img:'sommervalley.webp',w:1306,h:721,
+    adr:'Opebistangata',pre:'i',hostFlag:'sv',
+    inne:{lobby:{src:'sv-inne.webp',w:1167,h:663,alt:'Resepsjonen i ambassaden i Sommervalley, med skranke og sittegrupper',cap:'Resepsjonen'},mote:{src:'sv-mote.webp',w:791,h:579,alt:'Møterom med langt hvitt bord, stoler på begge sider og St. Somniums flagg ved enden',cap:'Møterommet'}},vei:['Skriv <code>/warp Sommervalley</code>','Gå rett frem og til venstre opp trappen.','Gå derfra to leiligheter frem til du ser St. Somniums flagg og et stort skilt.']}
+};
+function scene(e){
+  let o=`<rect width="400" height="260" fill="${e.sky}"/>`;
+  if(e.scene==='sol'){o+=`<rect x="300" y="28" width="44" height="44" fill="#ffc83a"/><rect x="306" y="34" width="32" height="32" fill="#ffe27a"/>`;
+    o+=`<path d="M0 200 Q80 150 170 190 T400 175 V260 H0Z" fill="${e.far}"/>`;}
+  else{let s=7;const r=()=>(s=s*16807%2147483647)/2147483647;
+    for(let i=0;i<14;i++){const x=i*30-10+r()*10,h=70+r()*50;o+=`<rect x="${x+12}" y="${210-20}" width="6" height="20" fill="#5b3a1e"/><rect x="${x}" y="${210-h}" width="30" height="${h-20}" fill="${i%2?'#2f6b34':e.far}"/><rect x="${x+6}" y="${210-h-12}" width="18" height="12" fill="${i%2?'#2f6b34':e.far}"/>`;}}
+  o+=`<rect y="210" width="400" height="50" fill="${e.ground}"/><rect y="210" width="400" height="6" fill="#000" opacity=".12"/>`;
+  o+=`<rect x="120" y="120" width="160" height="90" fill="#ecebe6"/><rect x="112" y="110" width="176" height="12" fill="#7a1111"/><rect x="128" y="100" width="144" height="10" fill="#d9a521"/>`;
+  [136,176,208,248].forEach(x=>o+=`<rect x="${x}" y="130" width="16" height="22" fill="#8fb6c9"/><rect x="${x}" y="164" width="16" height="22" fill="#8fb6c9"/>`);
+  o+=`<rect x="186" y="170" width="28" height="40" fill="#5c0a0a"/><rect x="186" y="170" width="28" height="4" fill="#d9a521"/><rect x="170" y="206" width="60" height="4" fill="#c9c8c2"/>`;
+  o+=`<rect x="318" y="88" width="3" height="122" fill="#555"/>`+flagRects(321,90,2);
+  return `<svg viewBox="0 0 400 260" shape-rendering="crispEdges" role="img" aria-label="Ambassadebygningen i ${e.place} med St. Somniums flagg">${o}</svg>`;
+}
+function embPage(e){
+  const name=`St. Somniums ambassade i ${e.place}`;
+  const svcs=[
+    ['Hjelp til borgere','Borgere av St. Somnium som er i '+e.place+' kan få hjelp og råd her.','home'],
+    ['Besøk St. Somnium','Vil du reise til St. Somnium? Ambassaden hjelper deg med informasjon om besøk.','map'],
+    ['Kontakt med Rådhuset','Ambassaden formidler beskjeder mellom '+e.place+' og Rådhuset i St. Somnium.','crown']
+  ];
+  return `<div class="crumb wrap"><div class="in"><a href="#top">Hjem</a> › <a href="#ambassader">Ambassader</a> › ${e.place}</div></div>
+  <section class="hero wrap emb-hero"><div class="in">
+    <div>${e.hostFlag?`<div class="hostflags"><svg class="flag" data-flag role="img" aria-label="St. Somniums flagg"></svg><svg class="flag" data-flag="${e.hostFlag}" role="img" aria-label="${e.place}s flagg"></svg><span>St. Somnium i ${e.place}</span></div>`:''}<span class="lab">Ambassade</span><h1>${name}</h1><p>Ambassaden representerer St. Somnium, og er kontoret for alle saker mellom ${e.place} og St. Somnium.</p><a class="btn" href="#kontakt">Kontakt ambassaden</a></div>
+    ${e.img?`<figure class="photo"><img src="${e.img}" alt="Ambassadebygningen i ${e.place}" width="${e.w}" height="${e.h}"><figcaption>Ambassadebygningen i ${e.place}</figcaption></figure>`:`<div class="scene">${scene(e)}</div>`}
+  </div></section>
+  ${e.inne?`<section class="band wrap"><div class="in">
+    <div class="sechead"><div><h2>Inne i ambassaden</h2><p style="max-width:68ch">Inni St. Somniums ambassade i ${e.place} har vi en resepsjon, hvor du kan ta opp det du trenger. Lengre oppe har vi intervjurom hvor du snakker direkte med en saksbehandler.</p></div></div>
+    <figure class="photo"><img src="${e.inne.lobby.src}" alt="${e.inne.lobby.alt}" width="${e.inne.lobby.w}" height="${e.inne.lobby.h}" loading="lazy"><figcaption>${e.inne.lobby.cap}</figcaption></figure>
+    <div class="inne" style="margin-top:clamp(24px,4vw,48px)">
+      <figure class="photo"><img src="${e.inne.mote.src}" alt="${e.inne.mote.alt}" width="${e.inne.mote.w}" height="${e.inne.mote.h}" loading="lazy"><figcaption>${e.inne.mote.cap}</figcaption></figure>
+      <div><h3 style="font-size:1.5rem;margin-bottom:10px">Møterommet</h3>
+        <p style="color:var(--soft);margin:0">I ambassaden har vi et møterom for større saker. Her kan man for eksempel diskutere en ny ambassade eller samarbeid mellom flere byer.</p></div>
+    </div>
+  </div></section>`:''}
+  <section class="band wrap"><div class="in vei">
+    <div><h2>Veibeskrivelse</h2><p class="veiadr">Ambassaden ligger ${e.pre} <b>${e.adr}</b>.</p></div>
+    <ol class="steps">${e.vei.map(v=>`<li><span>${v.replace(/<code>(.*?)<\/code>/g,(m,c)=>`<code>${c}</code> <button class="ghost cp" type="button" data-copy="${c}">Kopier</button>`)}</span></li>`).join('')}</ol>
+  </div></section>
+  <section class="band wrap" style="padding-top:0"><div class="in">
+    <div class="sechead"><div><h2>Tjenester ved ambassaden</h2><p>Dette kan ambassaden i ${e.place} hjelpe deg med</p></div></div>
+    <div class="svc">${svcs.map(s=>`<article class="s"><div class="ic"><svg viewBox="0 0 24 24">${icons[s[2]]}</svg></div><h3>${s[0]}</h3><p>${s[1]}</p></article>`).join('')}</div>
+  </div></section>
+  <section class="band wrap office"><div class="in">
+    <div class="sechead"><div><h2>Om ambassaden</h2></div></div>
+    <dl class="facts" style="margin:0">
+      <div><dt>Navn</dt><dd>${name}</dd></div>
+      <div><dt>Sted</dt><dd>${e.place}</dd></div>
+      <div><dt>Representerer</dt><dd>St. Somnium, Skogliv</dd></div>
+      <div><dt>Statsoverhode</dt><dd>Fyrste larzzern</dd></div>
+      <div><dt>Adresse</dt><dd>${e.adr}</dd></div>
+      <div><dt>Hører under</dt><dd>Rådhuset i St. Somnium</dd></div>
+    </dl>
+    <a class="back" href="#ambassader">‹ Tilbake til alle ambassader</a>
+  </div></section>`;
+}
+const LOC={x:17533,y:64,z:-148},MAP='https://skogliv.no/kart/survival/';
+const MAP3D=`${MAP}?mapname=flat&zoom=9&x=${LOC.x}&y=${LOC.y}&z=${LOC.z}`;
+function isoScene(){
+  const t=26,hh=13,cx=200,cy=95;let o='',s=11;const r=()=>(s=s*16807%2147483647)/2147483647;
+  const N=7,cells=[];
+  for(let i=0;i<N;i++)for(let j=0;j<N;j++){const d=Math.abs(i-3)+Math.abs(j-3);if(d>5)continue;const city=d<=2;const h=city?(i===3&&j===3?6:1+Math.floor(r()*4)):1;cells.push({i,j,h,city,d});}
+  cells.sort((a,b)=>(a.i+a.j)-(b.i+b.j));
+  for(const c of cells){
+    const bx=cx+(c.i-c.j)*t,by=cy+(c.i+c.j)*hh;
+    for(let k=0;k<c.h;k++){
+      const y=by-k*t*.7,top=k===c.h-1;
+      const tc=c.city?(c.i===3&&c.j===3?'#7a1111':(k===c.h-1?'#d9cfb4':'#cbbf9f')):'#6fbf3a';
+      const lc=c.city?(c.i===3&&c.j===3?'#5c0a0a':'#a99c7c'):'#8a5a34',rc=c.city?(c.i===3&&c.j===3?'#4a0808':'#8f8466'):'#6e4628';
+      o+=`<path d="M${bx-t} ${y} L${bx} ${y+hh} L${bx} ${y+hh+t*.7} L${bx-t} ${y+t*.7}Z" fill="${lc}"/><path d="M${bx+t} ${y} L${bx} ${y+hh} L${bx} ${y+hh+t*.7} L${bx+t} ${y+t*.7}Z" fill="${rc}"/>`;
+      if(top)o+=`<path d="M${bx} ${y-hh} L${bx+t} ${y} L${bx} ${y+hh} L${bx-t} ${y}Z" fill="${tc}"/>`;
+      if(c.city&&!(c.i===3&&c.j===3)&&k<c.h-1)o+=`<rect x="${bx+6}" y="${y+hh+3}" width="6" height="5" fill="#f4efe1" transform="skewY(-26.6)" transform-origin="${bx+6} ${y+hh+3}"/>`;
+    }
+    if(c.i===3&&c.j===3){const y=by-(c.h-1)*t*.7-hh;o+=`<rect x="${bx-1}" y="${y-58}" width="2.5" height="58" fill="#444"/>`+flagRects(bx+1.5,y-57,2);}
+  }
+  return `<svg viewBox="0 0 400 300" role="img" aria-label="Kartillustrasjon av St. Somnium med byens flagg i midten">${o}</svg>`;
+}
+function kartPage(){
+  return `<div class="crumb wrap"><div class="in"><a href="#top">Hjem</a> › Kart</div></div>
+  <section class="hero wrap emb-hero"><div class="in" style="grid-template-columns:minmax(0,1fr);max-width:720px">
+    <div><span class="lab">Kart</span><h1>Kart over St. Somnium</h1>
+      <p>Se St. Somnium på Skoglivs serverkart. Kartet åpnes rett på byen.</p>
+      <div class="btnrow"><a class="btn" href="${MAP3D}" target="_blank" rel="noopener">Åpne kartet ›</a></div>
+      <p class="note">Kartet åpnes i en ny fane på skogliv.no.</p>
+    </div>
+  </div></section>`;
+}
+const BYER_SV=['Alexandria','Sommervalley','Sveits','Macao','Eplemos','Norge','Las Palmas','Opebistan','Eastside'];
+const BYER=['Skogholm','Byskogen','Baguette City','Skogsbukta','Town of Asgard','Magic world','Cherry Town','skogen city','kiki','Sør-Fron','Kjøttbolle Empire',
+  'Nederland','Salat','gnome town','Abyggere','VeloCity','LunarValley','MegaTown','Aulaen','city','freemir team','Papua Ny-Guinea'];
+const ANSVAR=[...BYER_SV.map(by=>({by,amb:'sommervalley'})),...BYER.map(by=>({by,amb:'skogholm'}))];
+ANSVAR.find(c=>c.by==='Alexandria').post={navn:'Fyrste larzzerns skyskraper i Alexandria',adr:'Sentrum 8'};
+const OVRIGE={by:'Øvrige byer',amb:'skogholm'};
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=v=>v.trim().toLowerCase().replace(/^st\.?\s*/,'st. ').replace(/\s+/g,' ');
+function ansvarPage(){
+  return `<div class="crumb wrap"><div class="in"><a href="#top">Hjem</a> › <a href="#tjenester">Tjenester</a> › Ansvarlig ambassade</div></div>
+  <section class="hero wrap" style="padding-block:clamp(28px,4vw,56px)"><div class="in" style="padding:0;max-width:820px;margin-inline:auto">
+    <span class="lab" style="color:var(--red);font-weight:500">Tjeneste</span>
+    <h1 style="margin:6px 0 10px">Hvilken ambassade er ansvarlig for meg?</h1>
+    <p style="color:var(--soft);margin:0 0 20px">Skriv inn byen du bor i, så ser du hvilken av St. Somniums ambassader som er ansvarlig for deg.</p>
+    <form class="search" id="aform" role="search"><input id="aq" type="search" placeholder="Skriv navnet på byen din" aria-label="Byen din" autocomplete="off"><button type="submit">Finn ambassade</button></form>
+    <div class="quick" id="asug" aria-label="Forslag"></div>
+    <div id="ares" aria-live="polite" style="margin-top:24px"></div>
+  </div></section>`;
+}
+function ansvarSetup(){
+  const f=document.getElementById('aform'),qi=document.getElementById('aq'),out=document.getElementById('ares');
+  const show=v=>{
+    const n=v===OVRIGE?'-':norm(v);if(!n){out.innerHTML='';return;}
+    let html;
+    if(v===OVRIGE){const e=E[OVRIGE.amb];html=`<div class="ares ok"><small>Ansvarlig ambassade for øvrige byer</small><h3>St. Somniums ambassade i ${esc(e.place)}</h3><p>Byer som ikke står på listen, hører under Øvrige byer. Du kan kontakte ambassaden i ${esc(e.place)}, eller eventuelt dra til St. Somnium eller kontakte Fyrste larzzern.</p><dl class="adr"><div><dt>Besøksadresse</dt><dd>${esc(e.adr)}, ${esc(e.place)}</dd></div></dl><a class="btn" href="#${OVRIGE.amb}">Gå til ambassaden ›</a></div>`;}
+    else if(n==='st. somnium'||n==='somnium'){html=`<div class="ares ok"><small>Ansvarlig</small><h3>Rådhuset i St. Somnium</h3><p>Du bor i St. Somnium, så det er Rådhuset som er ansvarlig for deg, ikke en ambassade.</p><a class="btn" href="#radhuset">Gå til Rådhuset ›</a></div>`;}
+    else{const c=ANSVAR.find(x=>norm(x.by)===n)||ANSVAR.find(x=>norm(x.by).startsWith(n));
+      if(c){const e=E[c.amb];html=`<div class="ares ok"><small>Ansvarlig ambassade for ${esc(c.by)}</small><h3>St. Somniums ambassade i ${esc(e.place)}</h3><p>Det er denne ambassaden du skal kontakte hvis du bor i ${esc(c.by)}.</p>${c.post?`<dl class="adr"><div><dt>Postadresse</dt><dd>${esc(c.post.navn)}<br>${esc(c.post.adr)}</dd></div><div><dt>Besøksadresse</dt><dd>St. Somniums ambassade i ${esc(e.place)}<br>${esc(e.adr)}</dd></div></dl>`:`<dl class="adr"><div><dt>Besøksadresse</dt><dd>${esc(e.adr)}, ${esc(e.place)}</dd></div></dl>`}<a class="btn" href="#${c.amb}">Gå til ambassaden ›</a></div>`;}
+      else{show(OVRIGE);return;}}
+    out.innerHTML=html;
+  };
+  const sug=document.getElementById('asug');
+  const suggest=()=>{
+    const n=norm(qi.value);
+    if(!n){sug.innerHTML='';return;}
+    const hit=ANSVAR.filter(c=>norm(c.by).startsWith(n)||norm(c.by).split(/[\s-]+/).some(w=>w.startsWith(n))).sort((a,b)=>norm(b.by).startsWith(n)-norm(a.by).startsWith(n)).slice(0,10);
+    const isSom=n==='st. somnium'||n==='somnium';
+    sug.innerHTML=isSom?'':(hit.map(c=>`<button type="button" data-by="${esc(c.by)}">${esc(c.by)}</button>`).join('')+(hit.length?'':`<button type="button" data-ovrige>Øvrige byer</button>`));
+  };
+  sug.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;if(b.hasAttribute('data-ovrige')){show(OVRIGE);}else{qi.value=b.dataset.by;show(b.dataset.by);}sug.innerHTML='';});
+  qi.addEventListener('input',suggest);
+  f.addEventListener('submit',ev=>{ev.preventDefault();show(qi.value);sug.innerHTML='';});
+  if(pendingCity){const c=pendingCity;pendingCity=null;if(c==='__ovrige')show(OVRIGE);else{qi.value=c;show(c);}}
+  else qi.focus({preventScroll:true});
+}
+function radhusPage(){
+  return `<div class="crumb wrap"><div class="in"><a href="#top">Hjem</a> › Rådhuset</div></div>
+  <section class="hero wrap emb-hero"><div class="in">
+    <div><span class="lab">Rådhuset</span><h1>Rådhuset i St. Somnium</h1>
+      <p>Rådhuset er stedet der St. Somnium styres. Her har Fyrste larzzern sitt kontor, og herfra ledes byen på Minecraft-serveren Skogliv.</p>
+      <a class="btn" href="#kontakt">Kontakt Rådhuset</a></div>
+    <figure class="photo"><img src="radhus-ute.webp" alt="Rådhuset i St. Somnium sett utenfra" width="723" height="405"><figcaption>Rådhuset sett utenfra</figcaption></figure>
+  </div></section>
+  <section class="band wrap"><div class="in">
+    <div class="sechead"><div><h2>Dette skjer på Rådhuset</h2><p>Rådhuset tar seg av byens viktigste saker</p></div></div>
+    <div class="svc">
+      <article class="s"><div class="ic"><svg viewBox="0 0 24 24">${icons.crown}</svg></div><h3>Fyrstens kontor</h3><p>Fyrste larzzern har sitt kontor her og har det siste ordet i alle saker om byen.</p></article>
+      <article class="s"><div class="ic"><svg viewBox="0 0 24 24">${icons.home}</svg></div><h3>Kjøp av eiendom</h3><p>I St. Somnium kjøper du ferdige eiendommer. Kjøp av eiendom behandles på Rådhuset.</p></article>
+      <article class="s"><div class="ic"><svg viewBox="0 0 24 24">${icons.map}</svg></div><h3>Ambassader</h3><p>Rådhuset har ansvar for St. Somniums ambassader i Skogholm og Sommervalley.</p></article>
+    </div>
+  </div></section>
+  <section class="band wrap office"><div class="in inne">
+    <figure class="photo"><img src="radhus-inne.webp" alt="Inne i Rådhuset: trapp i mørkt tre opp til fyrstens kontor" width="1728" height="981" loading="lazy"><figcaption>Inne i Rådhuset</figcaption></figure>
+    <div><h2>Inne i Rådhuset</h2><p style="color:var(--soft)">Trappen i mørkt tre leder opp til Fyrste larzzerns kontor.</p>
+    <blockquote>«Velkommen til St. Somnium. Vær snille mot hverandre og ta vare på byen.»<cite>Fyrste larzzern</cite></blockquote></div>
+  </div></section>`;
+}
+function kontaktPage(){
+  return `<div class="crumb wrap"><div class="in"><a href="#top">Hjem</a> › Kontakt</div></div>
+  <section class="hero wrap emb-hero"><div class="in">
+    <div><span class="lab">Kontakt</span><h1>Kontakt St. Somnium</h1>
+      <p>Du kan kontakte Fyrste larzzern i Skoglivs Discord-server. Bli med på serveren og send en melding til larzzern.</p>
+      <div class="btnrow"><a class="btn discord" href="https://discord.skogliv.no" target="_blank" rel="noopener">Bli med i Skoglivs Discord ›</a></div>
+    </div>
+    <div class="portrait"><svg class="flag" data-flag aria-hidden="true"></svg><div><b>Fyrste larzzern</b><span>Fyrste av St. Somnium</span></div></div>
+  </div></section>
+  <section class="band wrap"><div class="in">
+    <div class="sechead"><div><h2>Andre steder å henvende seg</h2></div></div>
+    <div class="svc">
+      <article class="s"><div class="ic"><svg viewBox="0 0 24 24">${icons.crown}</svg></div><h3>Rådhuset</h3><p>Byens styre i St. Somnium.</p><div class="meta"><span>St. Somnium</span><a href="#radhuset">Gå til Rådhuset ›</a></div></article>
+      <article class="s"><div class="ic"><svg viewBox="0 0 24 24">${icons.map}</svg></div><h3>Ambassaden i Skogholm</h3><p>${E.skogholm.adr}, Skogholm.</p><div class="meta"><span>Skogholm</span><a href="#skogholm">Åpne siden ›</a></div></article>
+      <article class="s"><div class="ic flagic"><svg class="flag" data-flag="sv" role="img" aria-label="Sommervalleys flagg"></svg></div><h3>Ambassaden i Sommervalley</h3><p>${E.sommervalley.adr}, Sommervalley.</p><div class="meta"><span>Sommervalley</span><a href="#sommervalley">Åpne siden ›</a></div></article>
+    </div>
+  </div></section>`;
+}
+// global search
+const PAGES=[
+  {t:'Om byen',d:'Hva St. Somnium er, og hvem som styrer byen',h:'#om',k:'om byen st somnium info'},
+  {t:'Innbyggere',d:'Tjenester for deg som bor i St. Somnium',h:'#innbyggere',k:'innbyggere bo borger'},
+  {t:'Besøkende',d:'For deg som vil besøke St. Somnium',h:'#besokende',k:'besøkende besøk turist'},
+  {t:'Kontakt',d:'Kontakt Fyrste larzzern i Skoglivs Discord',h:'#kontakt',k:'kontakt discord melding'},
+  {t:'Kart',d:'St. Somnium på Skoglivs serverkart',h:'#kart',k:'kart map'},
+  {t:'Byens regler',d:'Byreglene kommer snart',h:'#regler',k:'regler lov'}
+];
+const SEVERDIGHETER=[
+  {t:'Rådhuset',d:'Byens styre, med Fyrste larzzerns kontor',h:'#radhuset',k:'rådhus rådhuset fyrste kontor'},
+  {t:'Fyret',d:'Den mest merkbare serverdigheten, med Fyrbrua fra Hovedøya',h:'#fyret',k:'fyr fyret fyrtårn hav fyrbrua'},
+  {t:'Kumlokket',d:'Et stort hull som går under bakken videre til en hall',h:'#kumlokket',k:'kum kumlokk kumlokket sjakt hall under bakken'},
+  {t:'Somniumbrua',d:'Brua fra Vestveien til Hovedøya',h:'#somniumbrua',k:'somniumbrua brua bro bru vestveien'},
+  {t:'Froskedammen',d:'En liten dam ved Fyrbrua, med en søt liten frosk',h:'#froskedammen',k:'froskedammen frosk dam'}
+];
+function froskPage(){
+  return `<div class="crumb wrap"><div class="in"><a href="#top">Hjem</a> › Serverdigheter › Froskedammen</div></div>
+  <section class="hero wrap emb-hero"><div class="in">
+    <div><span class="lab">Serverdighet</span><h1>Froskedammen</h1>
+      <p>Froskedammen er en liten dam ved siden av Fyrbrua, med en søt liten frosk oppi. Vi vet ikke helt hva frosken heter, men om du har ideer, gjerne si ifra!</p>
+      <a class="btn" href="#kontakt">Foreslå et navn ›</a></div>
+    <figure class="photo"><img src="froskedammen.webp" alt="Froskedammen sett ovenfra, med vannliljer og en frosk i dammen" width="878" height="708"><figcaption>Froskedammen</figcaption></figure>
+  </div></section>`;
+}
+function bruPage(){
+  return `<div class="crumb wrap"><div class="in"><a href="#top">Hjem</a> › Serverdigheter › Somniumbrua</div></div>
+  <section class="hero wrap emb-hero"><div class="in">
+    <div><span class="lab">Serverdighet</span><h1>Somniumbrua</h1>
+      <p>Somniumbrua er ei bru som går fra Vestveien til Hovedøya. Vestveien er en vei som går helt fra Skoglivs spawn til verdens grense. Midt på denne veien finner du Somniumbrua.</p></div>
+    <figure class="photo"><img src="somniumbrua.webp" alt="Inngangen til Somniumbrua, med St. Somniums flagg og skilt på begge sider og en lang trebru ut over vannet" width="1304" height="974"><figcaption>Inngangen til Somniumbrua</figcaption></figure>
+  </div></section>`;
+}
+function omPage(){
+  return `<div class="crumb wrap"><div class="in"><a href="#top">Hjem</a> › Om byen</div></div>
+  <section class="hero wrap" style="padding-block:clamp(28px,4vw,56px) 0"><div class="in" style="padding:0">
+    <span class="lab" style="color:var(--red);font-weight:500">Om byen</span>
+    <h1 style="margin:6px 0 12px;max-width:16ch">Om St. Somnium</h1>
+    <p style="color:var(--soft);max-width:62ch;margin:0 0 28px">St. Somnium er en moderne by på Minecraft-serveren Skogliv. Byen styres av Fyrste larzzern fra Rådhuset, og har egne ambassader i Skogholm og Sommervalley.</p>
+    <figure class="photo ombilde"><img src="om-byen.webp" alt="Rådhuset i St. Somnium om natten, med byens gule og røde bannere på veggene" width="1271" height="877"><figcaption>Rådhuset i St. Somnium om natten, med byens bannere</figcaption></figure>
+  </div></section>
+  <section class="band wrap"><div class="in">
+    <dl class="facts" style="margin:0">
+      <div><dt>Server</dt><dd>Skogliv</dd></div>
+      <div><dt>Styres av</dt><dd>Fyrste larzzern</dd></div>
+      <div><dt>Eiendom</dt><dd>Du kjøper ferdige eiendommer, du bygger ikke selv</dd></div>
+      <div><dt>Ambassader</dt><dd>Skogholm og Sommervalley</dd></div>
+      <div><dt>Serverdigheter</dt><dd>Rådhuset, Fyret, Kumlokket, Somniumbrua og Froskedammen</dd></div>
+      <div><dt>Flagg</dt><dd>Gult med to røde og to hvite felt</dd></div>
+    </dl>
+    <div class="btnrow" style="margin-top:24px"><a class="btn" href="#radhuset">Gå til Rådhuset ›</a><a class="btn2" href="#kart">Se kartet ›</a></div>
+  </div></section>`;
+}
+const CMD='/town spawn St._Somnium';
+const svcCards=list=>list.map(x=>`<article class="s"><div class="ic"><svg viewBox="0 0 24 24">${icons[x.i]}</svg></div><h3>${x.t}</h3><p>${x.d}</p><div class="meta"><span>${x.m}</span><a href="${x.h||'#kontakt'}">${x.a||'Start tjenesten ›'}</a></div></article>`).join('');
+const cmdBox=()=>`<div class="cmd"><code>${CMD}</code><button class="ghost" type="button" data-copy="${CMD}">Kopier</button></div>`;
+function besokPage(){
+  return `<div class="crumb wrap"><div class="in"><a href="#top">Hjem</a> › <a href="#besokende">Besøkende</a> › Besøk byen</div></div>
+  <section class="hero wrap emb-hero"><div class="in">
+    <div><span class="lab">Besøk byen</span><h1>Besøk St. Somnium</h1>
+      <p>Alle på Skogliv er velkomne til St. Somnium. Lim inn kommandoen under i chatten i spillet, så kommer du rett til byen.</p>
+      ${cmdBox()}
+      <ol class="steps" style="margin-top:20px"><li>Trykk på «Kopier».</li><li>Åpne chatten i Minecraft på Skogliv og lim inn kommandoen.</li><li>Trykk Enter, så står du i St. Somnium.</li></ol>
+    </div>
+    <figure class="photo"><img src="somniumbrua.webp" alt="Inngangen til Somniumbrua med St. Somniums flagg" width="1304" height="974"><figcaption>Velkommen til St. Somnium</figcaption></figure>
+  </div></section>`;
+}
+function borgerPage(){
+  const opts=[
+    {id:'ingen',t:'Jeg er ikke med i en by',body:`<p>Da er det enkelt. Kontakt Fyrste larzzern, så får du borgerskap i St. Somnium, og eventuelt eiendom.</p><a class="btn" href="#kontakt">Kontakt larzzern ›</a>`},
+    {id:'forlate',t:'Jeg er med i en by, men vil forlate den',body:`<p>Vil du forlate byen din for å bli med i St. Somnium? Kontakt Fyrste larzzern, så fikser vi dette.</p><a class="btn" href="#kontakt">Kontakt larzzern ›</a>`},
+    {id:'beholde',t:'Jeg vil beholde byen min',body:`<p>Vil du ha borgerskap i St. Somnium uten å forlate byen din, går det slik:</p>
+      <ol class="steps"><li>Kontakt styret i byen din, og spør om de vil eie en ambassade i St. Somnium.</li><li>Sier de ja, ordner vi borgerskapet ved å snakke med ledelsen i byen din.</li><li>Du blir satt opp som diplomat fra byen din.</li></ol>
+      <div class="info"><b>Hva betyr det å være diplomat?</b><p>Du trenger ikke å jobbe for byen din. Men trenger en borger i St. Somnium hjelp fra byen du er medlem av, skal du kontakte styret der og være mellomledd. Fremtidige eiendommer blir også satt opp som ambassader.</p></div>
+      <div class="fee"><span>Avgift</span><b>850,-</b></div>
+      <p class="note">Mer informasjon får du ved å kontakte larzzern.</p>
+      <a class="btn" href="#kontakt">Kontakt larzzern ›</a>`}
+  ];
+  return `<div class="crumb wrap"><div class="in"><a href="#top">Hjem</a> › <a href="#innbyggere">Innbyggere</a> › Skaff borgerskap</div></div>
+  <section class="hero wrap" style="padding-block:clamp(28px,4vw,56px)"><div class="in" style="padding:0;max-width:860px">
+    <span class="lab" style="color:var(--red);font-weight:500">Tjeneste</span>
+    <h1 style="margin:6px 0 12px">Skaff borgerskap i St. Somnium</h1>
+    <p style="color:var(--soft);max-width:62ch;margin:0 0 24px">Hvordan du får borgerskap i St. Somnium avhenger av din tidligere borgerstatus. Velg det som passer for deg.</p>
+    <div class="valg" role="tablist">${opts.map((o,i)=>`<button type="button" role="tab" data-v="${o.id}" aria-selected="${i===0}">${o.t}</button>`).join('')}</div>
+    ${opts.map((o,i)=>`<div class="valgbox" data-p="${o.id}"${i?' hidden':''}>${o.body}</div>`).join('')}
+  </div></section>
+  <section class="band wrap office"><div class="in" style="max-width:860px">
+    <h2 style="margin-bottom:12px">Kan jeg eie eiendom i andre byer når jeg er med i St. Somnium?</h2>
+    <p style="color:var(--soft);margin:0">Det spørs hvilken by det er snakk om. Mange byer tillater dette, men tar en liten avgift. Snakk med bystyret i den byen.</p>
+  </div></section>`;
+}
+function borgerSetup(){
+  const tabs=[...embEl.querySelectorAll('.valg button')];
+  tabs.forEach(b=>b.addEventListener('click',()=>{tabs.forEach(x=>x.setAttribute('aria-selected',x===b));embEl.querySelectorAll('.valgbox').forEach(p=>{const on=p.dataset.p===b.dataset.v;p.hidden=!on;if(on){p.classList.remove('enter');void p.offsetWidth;p.classList.add('enter');}});}));
+}
+function innbyggerePage(){
+  return `<div class="crumb wrap"><div class="in"><a href="#top">Hjem</a> › Innbyggere</div></div>
+  <section class="hero wrap" style="padding-block:clamp(28px,4vw,56px) 8px"><div class="in" style="padding:0">
+    <span class="lab" style="color:var(--red);font-weight:500">Innbyggere</span>
+    <h1 style="margin:6px 0 12px">For innbyggere</h1>
+    <p style="color:var(--soft);max-width:62ch;margin:0">Bor du i St. Somnium, eller vil du gjøre det? Her finner du tjenestene for innbyggere, fra å kjøpe eiendom til å skaffe borgerskap.</p>
+  </div></section>
+  <section class="band wrap"><div class="in"><div class="svc">${svcCards(S.filter(x=>x.c.includes('innbyggere')))}</div></div></section>`;
+}
+function besokendePage(){
+  return `<div class="crumb wrap"><div class="in"><a href="#top">Hjem</a> › Besøkende</div></div>
+  <section class="hero wrap" style="padding-block:clamp(28px,4vw,56px) 8px"><div class="in" style="padding:0">
+    <span class="lab" style="color:var(--red);font-weight:500">Besøkende</span>
+    <h1 style="margin:6px 0 12px">For besøkende</h1>
+    <p style="color:var(--soft);max-width:62ch;margin:0 0 20px">Alle på Skogliv er velkomne til St. Somnium. Lim inn kommandoen i chatten i spillet, så kommer du rett til byen.</p>
+    ${cmdBox()}
+  </div></section>
+  <section class="band wrap"><div class="in"><div class="svc">${svcCards(S.filter(x=>x.c.includes('besokende')))}</div></div></section>`;
+}
+function kumPage(){
+  return `<div class="crumb wrap"><div class="in"><a href="#top">Hjem</a> › Serverdigheter › Kumlokket</div></div>
+  <section class="hero wrap emb-hero"><div class="in">
+    <div><span class="lab">Serverdighet</span><h1>Kumlokket</h1>
+      <p>Kumlokket er et stort hull som går under bakken videre til en hall. En tidligere spiller (som nå er uaktiv) hadde dette som base før. Dette kan man se spor av ved både kister, senger og til og med et kjøkken. Videre er det ideer om dette kan bli en isbanestasjon.</p></div>
+    <figure class="photo"><img src="kum-sjakt.webp" alt="Utsikt opp gjennom sjakten under kumlokket, med lykter på veggene" width="1497" height="921"><figcaption>Sjakten under kumlokket</figcaption></figure>
+  </div></section>
+  <section class="band wrap office"><div class="in">
+    <figure class="photo"><img src="kum-hall.webp" alt="Stor hall under bakken med tretak, hengende lamper og gulv i stein og tre" width="1731" height="912" loading="lazy"><figcaption>Hallen under bakken</figcaption></figure>
+  </div></section>`;
+}
+function fyrPage(){
+  return `<div class="crumb wrap"><div class="in"><a href="#top">Hjem</a> › Serverdigheter › Fyret</div></div>
+  <section class="hero wrap emb-hero"><div class="in fyr">
+    <div><span class="lab">Serverdighet</span><h1>Fyret</h1>
+      <p>Fyret er den mest merkbare serverdigheten i St. Somnium. Det går en bro fra Hovedøya til fyret, kjent som Fyrbrua. Lyset i fyret lyser hele døgnet rundt.</p>
+      <a class="btn" href="${MAP}?mapname=surface&zoom=8&x=17481&y=64&z=-164" target="_blank" rel="noopener">Se kartet ›</a>
+      <p class="note">Kartet åpnes i en ny fane på skogliv.no, rett på fyret.</p></div>
+    <figure class="photo"><img src="fyret.webp" alt="Fyret: et rødt og hvitt fyrtårn på en liten øy i havet" width="308" height="547"><figcaption>Fyret i St. Somnium</figcaption></figure>
+  </div></section>`;
+}
+let pendingCity=null;
+{
+  const gi=document.getElementById('q'),gr=document.getElementById('gres');
+  const has=(txt,n)=>norm(txt).split(/[\s-]+/).some(w=>w.startsWith(n))||norm(txt).startsWith(n);
+  const go=()=>{
+    const n=norm(gi.value);
+    if(!n){gr.innerHTML='';gr.classList.remove('on');return;}
+    const svc=S.filter(x=>has(x.t+' '+x.k,n)||norm(x.d).includes(n));
+    const amb=Object.entries(E).filter(([k,e])=>has('ambassade ambassader '+e.place+' '+e.adr,n));
+    const pg=PAGES.filter(x=>has(x.t+' '+x.k,n));
+    const by=ANSVAR.filter(c=>has(c.by,n)).slice(0,8);
+    const sev=SEVERDIGHETER.filter(x=>has(x.t+' '+x.k+' serverdigheter severdigheter serverdighet severdighet',n));
+    const row=(href,t,d,attr='')=>`<a class="gr" href="${href}"${attr}><b>${t}</b><span>${d}</span></a>`;
+    let h='';
+    if(svc.length)h+=`<div class="gg"><h4>Tjenester</h4>${svc.map(x=>row(x.h||'#kontakt',esc(x.t),esc(x.d))).join('')}</div>`;
+    if(amb.length)h+=`<div class="gg"><h4>Ambassader</h4>${amb.map(([k,e])=>row('#'+k,'St. Somniums ambassade i '+esc(e.place),esc(e.adr))).join('')}</div>`;
+    if(by.length)h+=`<div class="gg"><h4>Byer</h4>${by.map(c=>row('#ansvar',esc(c.by),'Ansvarlig: ambassaden i '+esc(E[c.amb].place),` data-city="${esc(c.by)}"`)).join('')}</div>`;
+    if(sev.length)h+=`<div class="gg"><h4>Serverdigheter</h4>${sev.map(x=>row(x.h,esc(x.t),esc(x.d))).join('')}</div>`;
+    if(pg.length)h+=`<div class="gg"><h4>Sider</h4>${pg.map(x=>row(x.h,esc(x.t),esc(x.d))).join('')}</div>`;
+    if(!h)h=`<div class="gg"><h4>Ingen treff</h4><p class="gnone">Fant ingenting som passet «${esc(gi.value.trim())}». Prøv et annet ord.</p></div>`;
+    gr.innerHTML=h;gr.classList.add('on');
+  };
+  gi.addEventListener('input',go);
+  document.getElementById('sform').addEventListener('submit',ev=>{ev.preventDefault();go();const f=gr.querySelector('a.gr');if(f)f.focus();});
+  gr.addEventListener('click',ev=>{const a=ev.target.closest('a.gr');if(a&&a.dataset.city)pendingCity=a.dataset.city;});
+  document.getElementById('gquick').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;gi.value=b.dataset.q;go();});
+}
+const homeEls=[...document.querySelectorAll('[data-home]')],embEl=document.getElementById('emb');
+let view=null;
+const play=els=>els.forEach(x=>{x.classList.remove('enter');void x.offsetWidth;x.classList.add('enter');});
+function route(){
+  const P={kart:[kartPage,'Kart over St. Somnium'],ansvar:[ansvarPage,'Hvilken ambassade er ansvarlig for meg?'],radhuset:[radhusPage,'Rådhuset i St. Somnium'],kontakt:[kontaktPage,'Kontakt St. Somnium'],fyret:[fyrPage,'Fyret i St. Somnium'],kumlokket:[kumPage,'Kumlokket i St. Somnium'],om:[omPage,'Om St. Somnium'],somniumbrua:[bruPage,'Somniumbrua i St. Somnium'],froskedammen:[froskPage,'Froskedammen i St. Somnium'],besok:[besokPage,'Besøk St. Somnium'],innbyggere:[innbyggerePage,'For innbyggere i St. Somnium'],besokende:[besokendePage,'For besøkende i St. Somnium'],borgerskap:[borgerPage,'Skaff borgerskap i St. Somnium']};
+  const h=location.hash.slice(1),pg=P[h],emb=E[h],e=pg||emb||null,next=e?h:'home',changed=view!==null&&view!==next;
+  if(e){if(view!==next){embEl.innerHTML=pg?pg[0]():embPage(emb);paintFlags(embEl);if(h==='ansvar')ansvarSetup();if(h==='borgerskap')borgerSetup();embEl.querySelectorAll('[data-copy]').forEach(c=>c.onclick=async()=>{try{await navigator.clipboard.writeText(c.dataset.copy);c.textContent='Kopiert!';}catch(_){c.textContent='Marker og kopier selv';}setTimeout(()=>c.textContent='Kopier',1800);});}homeEls.forEach(x=>x.hidden=true);embEl.hidden=false;document.title=pg?pg[1]:`St. Somniums ambassade i ${emb.place}`;window.scrollTo({top:0,behavior:'instant'});if(changed)play([embEl]);}
+  else{homeEls.forEach(x=>x.hidden=false);embEl.hidden=true;document.title='St. Somnium';
+    if(changed){play(homeEls);window.scrollTo({top:0,behavior:'instant'});}
+    const t=h&&document.getElementById(h);if(t)requestAnimationFrame(()=>requestAnimationFrame(()=>t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})));}
+  view=next;markNav();
+}
+const navLinks=[...document.querySelectorAll('.mnav a')];
+function markNav(id){
+  id=view==='home'?'':(({kart:'kart',ansvar:'tjenester',radhuset:'radhuset',kontakt:'kontakt',om:'om',innbyggere:'tjenester',besokende:'tjenester',besok:'tjenester',borgerskap:'tjenester'})[view]??(E[view]?'ambassader':''));
+  navLinks.forEach(a=>a.getAttribute('href')==='#'+id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
+}
+const hdr=document.querySelector('header.main');
+addEventListener('scroll',()=>hdr.classList.toggle('stuck',scrollY>40),{passive:true});
+addEventListener('hashchange',route);route();
+
+const box=document.getElementById('sky'),svg=box.querySelector('svg');
+function isDark(){const t=document.documentElement.dataset.theme;return t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches);}
+function draw(){
+  const W=box.clientWidth,H=box.clientHeight,B=Math.max(8,Math.round(W/110)),dk=isDark();
+  if(!W||!H)return;
+  const back=dk?'#25262b':'#e8dfc6',cols=dk?['#3a3b41','#46474e','#30323a','#4f4a3e']:['#d9cfb4','#cbbf9f','#e4dccb','#bfb293'];
+  const win=dk?'#d7b06a':'#f4efe1',winoff=dk?'#2a2b30':'#b9ab88';
+  let s=4242;const r=()=>(s=s*16807%2147483647)/2147483647;
+  let o='',x=-1,n=Math.ceil(W/B);
+  while(x<n){const w=2+Math.floor(r()*4),h=Math.floor(H/B*(.35+r()*.4));o+=`<rect x="${x*B}" y="${H-h*B}" width="${w*B}" height="${h*B}" fill="${back}"/>`;x+=w;}
+  x=0;const mid=Math.floor(n*.72);
+  while(x<n){
+    const w=3+Math.floor(r()*4),h=Math.floor(H/B*(.2+r()*.45)),c=cols[Math.floor(r()*cols.length)];
+    if(x+w>mid-1&&x<mid+6){x=mid+6;continue;}
+    const px=x*B,top=H-h*B;
+    o+=`<rect x="${px}" y="${top}" width="${w*B}" height="${h*B}" fill="${c}"/><rect x="${px+(w-1)*B}" y="${top}" width="${B}" height="${h*B}" fill="#000" opacity=".1"/>`;
+    for(let yy=1;yy<h-1;yy+=2)for(let xx=0;xx<w-1;xx++)o+=`<rect x="${px+xx*B+B*.2}" y="${top+yy*B+B*.25}" width="${B*.6}" height="${B*.6}" fill="${r()<(dk?.5:.7)?win:winoff}"/>`;
+    x+=w+(r()<.25?1:0);
+  }
+  const tw=5,th=Math.floor(H/B*.92)-3,tx=mid*B,tt=H-th*B,g=dk?'#d7b06a':'#b68a35';
+  o+=`<rect x="${tx}" y="${tt}" width="${tw*B}" height="${th*B}" fill="${dk?'#4a1414':'#7a1111'}"/><rect x="${tx+(tw-1)*B}" y="${tt}" width="${B}" height="${th*B}" fill="#000" opacity=".25"/>`;
+  for(let yy=1;yy<th-1;yy+=2)for(let xx=1;xx<tw-1;xx++)o+=`<rect x="${tx+xx*B+B*.2}" y="${tt+yy*B+B*.25}" width="${B*.6}" height="${B*.6}" fill="${g}"/>`;
+  o+=`<rect x="${tx}" y="${tt-B}" width="${tw*B}" height="${B}" fill="${g}"/>`;
+  [0,2,4].forEach(i=>o+=`<rect x="${tx+i*B}" y="${tt-2*B}" width="${B}" height="${B}" fill="${g}"/>`);
+  const fp=Math.max(2,B*.28),fx=tx+tw*B+B*.6,fy=tt+B;
+  o+=`<rect x="${tx+tw*B}" y="${fy-fp}" width="${B*.6+20*fp+2}" height="${fp}" fill="${dk?'#888':'#555'}"/>`+flagRects(fx,fy,fp);
+  o+=`<rect x="0" y="${H-3}" width="${W}" height="3" fill="${g}"/>`;
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=o;
+}
+const ro=new ResizeObserver(draw);ro.observe(box);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);
+new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+}
+</script>
+
+</body>
+</html>
