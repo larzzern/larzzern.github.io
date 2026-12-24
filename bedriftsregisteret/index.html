@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bedriftsregisteret</title>
+<meta name="description" content="Bedriftsregisteret er Skoglivs register over bedrifter og etater, et samarbeid mellom Den Demokratiske Republikken Sveits og Monaco.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f8f2,#121610);
+--card:light-dark(#ffffff,#1a2017);
+--ink:light-dark(#1f2a1a,#e6ecdf);
+--soft:light-dark(#5b6754,#a3ae9b);
+--line:light-dark(#dfe6d6,#2b3425);
+--green:light-dark(#4e7734,#8fbf66);
+--greendk:light-dark(#2b4a22,#b6dc90);
+--greenbg:light-dark(#e8f1dd,#223018);
+--brown:light-dark(#76513f,#c49a84);
+--top:light-dark(#2b4a22,#0c1209)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.6 Rubik,system-ui,sans-serif}
+a{color:inherit}
+.wrap{padding-inline:max(5vw,16px)}
+.in{max-width:1120px;margin:0 auto}
+.top{background:var(--top);color:#dfe9d4;font-size:.8125rem}
+.top .in{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;min-height:36px}
+.top a{color:#b6dc90;text-decoration:none}.top a:hover{text-decoration:underline}
+header{background:var(--card);border-bottom:1px solid var(--line)}
+header .in{display:flex;align-items:center;gap:14px;padding-block:14px}
+header img{width:56px;height:56px}
+header b{display:block;font-size:1.375rem;font-weight:700;line-height:1.1}
+header small{color:var(--soft);font-size:.875rem}
+.hero{padding-block:clamp(36px,6vw,72px) clamp(28px,4vw,48px)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(24px,5vw,64px);align-items:center}
+.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.1;margin:0 0 12px;font-weight:700;letter-spacing:-.01em}
+.hero p{color:var(--soft);font-size:1.0625rem;margin:0 0 22px;max-width:54ch}
+.hero .logo{justify-self:center;width:100%;max-width:320px}
+.lab{color:var(--green);font-weight:600;font-size:.9375rem}
+.search{display:flex;max-width:600px;background:var(--card);border:2px solid var(--line);border-radius:10px;overflow:hidden}
+.search:focus-within{border-color:var(--green)}
+.search input{flex:1;border:0;background:none;color:var(--ink);font:16px Rubik,sans-serif;padding:14px 16px;outline:none}
+.search button{background:var(--green);color:#fff;border:0;font:600 15px Rubik,sans-serif;padding:0 22px;cursor:pointer}
+.band{padding-block:clamp(28px,4vw,48px)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+h2{font-size:clamp(24px,3vw,30px);margin:0;font-weight:600}
+.head p{margin:4px 0 0;color:var(--soft)}
+.list{display:grid;gap:14px}
+.co{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--green);border-radius:10px;padding:20px 22px;animation:in .35s ease both}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.co .h{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.co h3{margin:0;font-size:1.375rem;font-weight:600}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:.8125rem;font-weight:500;padding:3px 10px;border-radius:99px;background:var(--greenbg);color:var(--greendk)}
+.tag b{font-weight:700}
+.co dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px 24px;margin:0}
+.co dt{color:var(--soft);font-size:.8125rem}
+.co dd{margin:2px 0 0;font-weight:500}
+.org{font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.empty{padding:28px;text-align:center;color:var(--soft);border:1px dashed var(--line);border-radius:10px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px}
+.card h3{margin:0 0 6px;font-size:1.125rem;font-weight:600}
+.card p{margin:0;color:var(--soft);font-size:.9375rem}
+.card a.btn{display:inline-block;margin-top:14px}
+.btn{background:var(--green);color:#fff;text-decoration:none;font-weight:500;padding:10px 18px;border-radius:8px}
+.btn:hover{filter:brightness(1.1)}
+.types{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.types th,.types td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line)}
+.types th{font-size:.8125rem;color:var(--soft);font-weight:500}
+footer{border-top:1px solid var(--line);color:var(--soft);font-size:.875rem;padding-block:24px;margin-top:24px}
+footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{color:var(--green)}
+@media(max-width:800px){.hero .in{grid-template-columns:minmax(0,1fr)}.hero .logo{max-width:200px;grid-row:1}.cards{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="top wrap"><div class="in"><span>Skoglivs register, et samarbeid mellom Den Demokratiske Republikken Sveits og Monaco</span><a href="../index.html">‹ Til Monaco</a></div></div>
+<header class="wrap"><div class="in">
+  <img src="logo.svg" alt="" width="56" height="56">
+  <div><b>Bedriftsregisteret</b><small>Skoglivs register</small></div>
+</div></header>
+
+<section class="hero wrap"><div class="in">
+  <div>
+    <span class="lab">Bedriftsregisteret</span>
+    <h1>Finn bedrifter og etater i Skogliv</h1>
+    <p>Bedriftsregisteret er Skoglivs register over bedrifter og etater. Registeret drives i samarbeid mellom Den Demokratiske Republikken Sveits og Monaco.</p>
+    <form class="search" id="f" role="search"><input id="q" type="search" placeholder="Søk på navn, organisasjonsnummer, eier eller sted" aria-label="Søk i Bedriftsregisteret" autocomplete="off"><button type="submit">Søk</button></form>
+  </div>
+  <img class="logo" src="logo.svg" alt="Bedriftsregisterets logo: en dokumentmappe av blokker på gressblokker" width="320" height="320">
+</div></section>
+
+<section class="band wrap" style="padding-top:0"><div class="in">
+  <div class="head"><div><h2>Søk i registeret</h2><p id="n"></p></div></div>
+  <div class="list" id="list" aria-live="polite"></div>
+</div></section>
+
+<section class="band wrap"><div class="in">
+  <div class="head"><div><h2>Organisasjonsformer</h2><p>Hver enhet i registeret har en organisasjonsform</p></div></div>
+  <table class="types"><thead><tr><th>Kode</th><th>Organisasjonsform</th><th>Merknad</th></tr></thead><tbody id="types"></tbody></table>
+</div></section>
+
+<section class="band wrap"><div class="in">
+  <div class="cards">
+    <div class="card"><h3>Registrer en bedrift</h3><p>Vil du registrere en bedrift? Ta kontakt i Skoglivs Discord med navn, type, eier og adresse, så får bedriften et organisasjonsnummer. Statlige etater må registreres av byeieren.</p><a class="btn" href="https://discord.skogliv.no" target="_blank" rel="noopener">Skoglivs Discord ›</a></div>
+    <div class="card"><h3>Om registeret</h3><p>Bedriftsregisteret er et samarbeid mellom Den Demokratiske Republikken Sveits og Monaco, og er registeret for hele Skogliv.</p></div>
+    <div class="card"><h3>Monaco</h3><p>Gå tilbake til den offisielle nettsiden til Monaco.</p><a class="btn" href="../index.html">Til Monaco ›</a></div>
+  </div>
+</div></section>
+
+<footer class="wrap"><div class="in"><span>© 2026 Bedriftsregisteret · DDRS og Monaco</span><span>Et register på Minecraft-serveren Skogliv. Ikke et ekte offentlig register.</span></div></footer>
+
+<script>
+{
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=o=>o.replace(/\D/g,'').replace(/(\d{3})(?=\d)/g,'$1 ');
+const norm=v=>v.toLowerCase().trim();
+let TYPER={},REG=[];
+const list=document.getElementById('list'),n=document.getElementById('n'),q=document.getElementById('q');
+const types=()=>document.getElementById('types').innerHTML=Object.entries(TYPER).map(([k,v])=>`<tr><td><b>${esc(k)}</b></td><td>${esc(v.navn)}</td><td>${esc(v.merknad||'')}</td></tr>`).join('');
+const card=e=>`<article class="co"><div class="h"><h3>${esc(e.navn)}</h3><span class="tag"><b>${esc(e.type)}</b> ${esc(TYPER[e.type]?.navn||'')}</span></div>
+  <dl><div><dt>Organisasjonsnummer</dt><dd class="org">${fmt(e.orgnr)}</dd></div><div><dt>Eier</dt><dd>${esc(e.eier)}</dd></div><div><dt>Adresse/Område</dt><dd>${esc(e.adresse)}</dd></div></dl></article>`;
+const go=()=>{
+  const s=norm(q.value),d=s.replace(/\s/g,'');
+  const tot=`${REG.length} ${REG.length===1?'enhet':'enheter'} i registeret`;
+  if(!s){list.innerHTML='<div class="empty">Skriv minst én bokstav i søkefeltet for å finne en enhet.</div>';n.textContent=tot;return;}
+  const hit=REG.filter(e=>norm([e.navn,e.eier,e.adresse,e.type,TYPER[e.type]?.navn||''].join(' ')).includes(s)||(/^\d+$/.test(d)&&e.orgnr.replace(/\D/g,'').includes(d)));
+  list.innerHTML=hit.length?hit.map(card).join(''):`<div class="empty">Fant ingen enheter som passet «${esc(q.value.trim())}».</div>`;
+  n.textContent=`${hit.length} treff`;
+};
+q.addEventListener('input',go);
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();go();});
+list.innerHTML='<div class="empty">Laster registeret …</div>';
+fetch('register.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw r.status;return r.json();})
+  .then(j=>{TYPER=j.typer||{};REG=j.enheter||[];types();go();})
+  .catch(()=>{list.innerHTML='<div class="empty">Klarte ikke å laste registeret. Prøv å laste siden på nytt.</div>';});
+}
+</script>
+</body>
+</html>

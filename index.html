@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Den offisielle nettsiden til St. Somnium, en moderne by på Minecraft-serveren Skogliv.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 38' shape-rendering='crispEdges'%3E%3Crect width='20' height='38' fill='%23e1aa27'/%3E%3Cpath d='M3 3h4v16H3zM13 3h4v16h-4z' fill='%238a1010'/%3E%3Cpath d='M3 20h4v15H3zM13 20h4v15h-4z' fill='%23efeee9'/%3E%3C/svg%3E">
-<title>St. Somnium</title>
+<meta name="description" content="Den offisielle nettsiden til Monaco, en moderne by på Minecraft-serveren Skogliv.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 40' shape-rendering='crispEdges'%3E%3Crect width='20' height='40' fill='%23efeee9' stroke='%23999' stroke-width='1'/%3E%3Crect width='10' height='40' fill='%238a1010'/%3E%3C/svg%3E">
+<title>Monaco</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE formal – an official government portal
    IDEA a national e-government portal: utility bar, emblem header, search-first hero, service catalogue, leader's office, feedback, heavy footer
-   PICTURE wide skyline of St. Somnium in sand and gold tones behind the search hero, the prince's tower crowned
+   PICTURE wide skyline of Monaco in sand and gold tones behind the search hero, the prince's tower crowned
    COLOUR white, warm sand #f9f7ed, gold #b68a35, charcoal ink #232528
    TYPE Alexandria display + Roboto text
    LAYOUT laptop: utility bar, header, hero with search over skyline, 3-col services, 2-col prince, feedback strip, 4-col footer; phone: stacked */
@@ -27,6 +27,7 @@
 --card:light-dark(#ffffff,#1b1c20);
 --red:light-dark(#7a1111,#d96a5c)}
 .flag{display:block;image-rendering:pixelated;flex:none}
+svg.flag[data-flag=""]{outline:1px solid rgb(0 0 0/.18);outline-offset:-1px}
 .btn{display:inline-block;background:var(--red);color:#fff;text-decoration:none;font-weight:500;padding:12px 22px;border-radius:6px}
 .btn:hover{filter:brightness(1.15)}
 .emb-hero .in{padding-block:clamp(28px,4vw,56px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
@@ -89,7 +90,7 @@
 .gnone{margin:4px 10px 10px;color:var(--soft);font-size:.875rem}
 .cmd{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--card);border:2px solid var(--gold);border-radius:8px;padding:12px 14px;max-width:520px}
 .cmd code{flex:1;font:600 1.125rem ui-monospace,Menlo,monospace;color:var(--ink);overflow-wrap:anywhere}
-.ombilde img{max-height:560px;object-position:center 75%}
+.ombilde img{max-height:560px;object-position:center 40%}
 .emb-hero .in.fyr{grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr)}
 .fyr .photo img{max-height:620px}
 @media(max-width:760px){.emb-hero .in.fyr{grid-template-columns:minmax(0,1fr)}}
@@ -201,30 +202,34 @@ footer a:hover{color:#d7b06a}
 @media(max-width:900px){.svc{grid-template-columns:repeat(2,minmax(0,1fr))}.fcols{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.svc,.vals,.og{grid-template-columns:minmax(0,1fr)}.mnav a{padding:8px 10px}.search button{padding:0 16px}.portrait{display:flex;align-items:center;gap:18px;text-align:left;padding:18px}.portrait .flag{width:60px;height:120px;margin:0}}
 @media(max-width:420px){.fcols{grid-template-columns:minmax(0,1fr)}}
+.brfeat{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr);gap:clamp(24px,4vw,56px);align-items:center;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:clamp(22px,4vw,40px)}
+.brfeat img{width:100%;max-width:240px;justify-self:center}
+.brfeat p{color:var(--soft);margin:10px 0 20px;max-width:60ch}
+@media(max-width:700px){.brfeat{grid-template-columns:minmax(0,1fr)}.brfeat img{max-width:160px;grid-row:1}}
 </style>
 </head>
 <body>
 
 <div class="util wrap"><div class="in">
-  <span>Den offisielle nettsiden til St. Somnium, en by i Skogliv</span>
+  <span>Den offisielle nettsiden til Monaco, en delstat i Den Demokratiske Republikken Sveits</span>
 </div></div>
 
 <header class="main wrap"><div class="in">
   <a class="brand" href="#top">
     <svg class="flag" data-flag aria-hidden="true"></svg>
-    <span><b>St. Somnium</b><small>En by i Skogliv</small></span>
+    <span><b>Monaco</b><small>En delstat i DDRS på Skogliv</small></span>
   </a>
-  <ul class="mnav"><li><a href="#om">Om byen</a></li><li><a href="#tjenester">Tjenester</a></li><li><a href="#radhuset">Rådhuset</a></li><li><a href="#ambassader">Ambassader</a></li><li><a href="#kart">Kart</a></li><li><a href="#regler">Regler</a></li><li><a href="#kontakt">Kontakt</a></li></ul>
+  <ul class="mnav"><li><a href="#om">Om byen</a></li><li><a href="#tjenester">Tjenester</a></li><li><a href="#radhuset">Rådhuset</a></li><li><a href="#ambassader">Ambassader</a></li><li><a href="bedriftsregisteret/index.html">Bedriftsregisteret</a></li><li><a href="#kart">Kart</a></li><li><a href="#regler">Regler</a></li><li><a href="#kontakt">Kontakt</a></li></ul>
 </div></header>
 
-<div class="crumb wrap" data-home><div class="in"><a href="#top">Hjem</a> › St. Somnium</div></div>
+<div class="crumb wrap" data-home><div class="in"><a href="#top">Hjem</a> › Monaco</div></div>
 
 <div id="emb" hidden></div>
 
 <section class="hero wrap" id="top" data-home>
   <div class="in">
-    <h1>Velkommen til den offisielle portalen for St. Somnium</h1>
-    <p>Finn informasjon og tjenester for innbyggere og besøkende i St. Somnium, en moderne by på Minecraft-serveren Skogliv, styrt av Fyrste larzzern.</p>
+    <h1>Velkommen til den offisielle portalen for Monaco</h1>
+    <p>Finn informasjon og tjenester for innbyggere og besøkende i Monaco, en moderne by og delstat i Den Demokratiske Republikken Sveits (DDRS) på Minecraft-serveren Skogliv, styrt av Fyrste larzzern.</p>
     <form class="search" id="sform" role="search">
       <input id="q" type="search" placeholder="Søk etter tjenester, ambassader eller byer" aria-label="Søk etter tjenester, ambassader eller byer" autocomplete="off">
       <button type="submit">Søk</button>
@@ -234,13 +239,13 @@ footer a:hover{color:#d7b06a}
       <button data-q="Kjøp eiendom">Kjøp eiendom</button><button data-q="Ambassade">Ambassade</button><button data-q="Skaff borgerskap">Skaff borgerskap</button>
     </div>
   </div>
-  <div class="fig" id="sky"><svg role="img" aria-label="Skyline av St. Somnium med fyrstens kronede tårn"></svg></div>
+  <div class="fig" id="sky"><svg role="img" aria-label="Skyline av Monaco med fyrstens kronede tårn"></svg></div>
 </section>
 
 <main data-home>
   <section class="band wrap" id="tjenester"><div class="in">
     <div class="sechead">
-      <div><h2>Tjenester</h2><p id="count">Alle tjenester i St. Somnium</p></div>
+      <div><h2>Tjenester</h2><p id="count">Alle tjenester i Monaco</p></div>
       <div class="tabs" id="tabs">
         <button data-c="alle" aria-pressed="true">Alle</button><button data-c="innbyggere" aria-pressed="false">Innbyggere</button><button data-c="besokende" aria-pressed="false">Besøkende</button>
       </div>
@@ -249,45 +254,55 @@ footer a:hover{color:#d7b06a}
   </div></section>
 
   <section class="band wrap office" id="radhus-intro"><div class="in og">
-    <figure class="photo"><img src="radhus-ute.webp" alt="Rådhuset i St. Somnium sett utenfra" width="723" height="405" loading="lazy"><figcaption>Rådhuset i St. Somnium</figcaption></figure>
+    <figure class="photo"><img src="radhus-ute.webp" alt="Rådhuset i Monaco sett utenfra" width="1255" height="810" loading="lazy"><figcaption>Rådhuset i Monaco</figcaption></figure>
     <div>
       <span class="lab">Rådhuset</span>
-      <h2>Rådhuset i St. Somnium</h2>
-      <p>St. Somniums rådhus ligger sentralt på Hovedøya. Her ligger kontor til St. Somniums arbeidere, og har et utsiktspunkt åpent for alle.</p>
-      <blockquote>«Velkommen til St. Somnium. Vær snille mot hverandre og ta vare på byen.»<cite>Fyrste larzzern</cite></blockquote>
+      <h2>Rådhuset i Monaco</h2>
+      <p>Monacos rådhus ligger sentralt på Hovedøya. Her ligger kontor til Monacos arbeidere, og har et utsiktspunkt åpent for alle.</p>
+      <blockquote>«Velkommen til Monaco. Vær snille mot hverandre og ta vare på byen.»<cite>Fyrste larzzern</cite></blockquote>
       <a class="btn" href="#radhuset" style="margin-top:20px">Gå til Rådhuset ›</a>
     </div>
   </div></section>
 
   <section class="band wrap" id="ambassader"><div class="in">
-    <div class="sechead"><div><h2>Ambassader</h2><p>St. Somniums ambassader i andre byer</p></div></div>
+    <div class="sechead"><div><h2>Ambassader</h2><p>Monacos ambassader i andre byer</p></div></div>
     <div class="svc">
-      <article class="s"><div class="ic"><svg viewBox="0 0 24 24" style="width:24px;height:24px;stroke:var(--golddk);fill:none;stroke-width:1.8"><path d="M12 3l-6 9h4l-5 7h14l-5-7h4zM12 19v3"/></svg></div><h3>Ambassaden i Skogholm</h3><p>St. Somniums ambassade i Skogholm.</p><div class="meta"><span>Skogholm</span><a href="#skogholm">Åpne siden ›</a></div></article>
-      <article class="s"><div class="ic flagic"><svg class="flag" data-flag="sv" role="img" aria-label="Sommervalleys flagg"></svg></div><h3>Ambassaden i Sommervalley</h3><p>St. Somniums ambassade i Sommervalley.</p><div class="meta"><span>Sommervalley</span><a href="#sommervalley">Åpne siden ›</a></div></article>
-      <article class="s"><div class="ic"><svg viewBox="0 0 24 24" style="width:24px;height:24px;stroke:var(--golddk);fill:none;stroke-width:1.8"><path d="M5 21V4M5 4h12l-2 4 2 4H5"/></svg></div><h3>Åpne en ambassade</h3><p>Representerer du en annen by? Send St. Somniums ledelse en melding, så avtaler vi.</p><div class="meta"><span>Behandles på Rådhuset</span><a href="#kontakt">Søk ›</a></div></article>
+      <article class="s"><div class="ic"><svg viewBox="0 0 24 24" style="width:24px;height:24px;stroke:var(--golddk);fill:none;stroke-width:1.8"><path d="M12 3l-6 9h4l-5 7h14l-5-7h4zM12 19v3"/></svg></div><h3>Ambassaden i Skogholm</h3><p>Monacos ambassade i Skogholm.</p><div class="meta"><span>Skogholm</span><a href="#skogholm">Åpne siden ›</a></div></article>
+      <article class="s"><div class="ic flagic"><svg class="flag" data-flag="sv" role="img" aria-label="Sommervalleys flagg"></svg></div><h3>Ambassaden i Sommervalley</h3><p>Monacos ambassade i Sommervalley.</p><div class="meta"><span>Sommervalley</span><a href="#sommervalley">Åpne siden ›</a></div></article>
+      <article class="s"><div class="ic"><svg viewBox="0 0 24 24" style="width:24px;height:24px;stroke:var(--golddk);fill:none;stroke-width:1.8"><path d="M5 21V4M5 4h12l-2 4 2 4H5"/></svg></div><h3>Ambassaden i Las Palmas</h3><p>Et lite bygg med informasjon om borgerskap. Saker kan ikke tas opp her.</p><div class="meta"><span>Las Palmas</span><a href="#laspalmas">Åpne siden ›</a></div></article>
+      <article class="s"><div class="ic"><svg viewBox="0 0 24 24" style="width:24px;height:24px;stroke:var(--golddk);fill:none;stroke-width:1.8"><path d="M5 21V4M5 4h12l-2 4 2 4H5"/></svg></div><h3>Åpne en ambassade</h3><p>Representerer du en annen by og vil åpne ambassade hos Monaco? Ambassader til Monaco ligger i DDRS. Ta kontakt med DDRS eller Monacos ledelse. Byer på DDRS' liste over fiendebyer kan ikke åpne ambassade.</p><div class="meta"><span>Forvaltes av DDRS</span><a href="#kontakt">Søk ›</a></div></article>
+    </div>
+  </div></section>
+
+  <section class="band wrap" id="bedrifter"><div class="in">
+    <div class="brfeat">
+      <div><span class="lab" style="color:var(--red);font-weight:500">Skoglivs register</span><h2>Bedriftsregisteret</h2>
+        <p>Bedriftsregisteret er Skoglivs register over bedrifter og etater. Det er et samarbeid mellom Den Demokratiske Republikken Sveits og Monaco.</p>
+        <a class="btn" href="bedriftsregisteret/index.html">Gå til Bedriftsregisteret ›</a></div>
+      <img src="bedriftsregisteret/logo.svg" alt="Bedriftsregisterets logo: en dokumentmappe av blokker på gressblokker" width="240" height="240" loading="lazy">
     </div>
   </div></section>
 
   <section class="band wrap" id="regler"><div class="in">
     <div class="sechead"><div><h2>Byens regler</h2><p>Gjelder for alle innbyggere og besøkende</p></div></div>
-    <div class="snart"><b>Byreglene kommer snart</b><span>Reglene for St. Somnium blir lagt ut her så snart de er klare.</span></div>
+    <div class="snart"><b>Byreglene kommer snart</b><span>Reglene for Monaco blir lagt ut her så snart de er klare. Nye regler og endringer godkjennes av DDRS før de trer i kraft.</span></div>
   </div></section>
 
 </main>
 
 <footer class="wrap"><div class="in">
   <div class="fcols">
-    <div><svg class="flag" data-flag aria-hidden="true" style="width:22px;height:44px;margin-bottom:12px"></svg><h4>St. Somnium</h4><p style="margin:0;max-width:34ch">Den offisielle nettsiden for St. Somnium, en moderne by på Minecraft-serveren Skogliv.</p></div>
-    <div><h4>Om</h4><ul><li><a href="#radhuset">Rådhuset</a></li><li><a href="#ambassader">Ambassader</a></li><li><a href="#kart">Kart</a></li><li><a href="#regler">Byens regler</a></li></ul></div>
+    <div><svg class="flag" data-flag aria-hidden="true" style="width:22px;height:44px;margin-bottom:12px"></svg><h4>Monaco</h4><p style="margin:0;max-width:34ch">Den offisielle nettsiden for Monaco, en moderne by og delstat i DDRS på Minecraft-serveren Skogliv.</p></div>
+    <div><h4>Om</h4><ul><li><a href="#radhuset">Rådhuset</a></li><li><a href="#ambassader">Ambassader</a></li><li><a href="#ddrs">Monaco og DDRS</a></li><li><a href="bedriftsregisteret/index.html">Bedriftsregisteret</a></li><li><a href="#kart">Kart</a></li><li><a href="#regler">Byens regler</a></li></ul></div>
     <div><h4>Tjenester</h4><ul><li><a href="#innbyggere">Innbyggere</a></li><li><a href="#besokende">Besøkende</a></li><li><a href="#besok">Besøk byen</a></li><li><a href="#ansvar">Ansvarlig ambassade</a></li></ul></div>
     <div><h4>Kontakt</h4><ul><li><a href="#kontakt">Kontakt oss</a></li><li><a href="https://discord.skogliv.no" target="_blank" rel="noopener">Skoglivs Discord</a></li><li><a href="#radhuset">Rådhuset</a></li></ul></div>
   </div>
-  <div class="fbot"><span>© 2026 St. Somnium</span><span>En by på Minecraft-serveren Skogliv. Ikke en ekte myndighet.</span></div>
+  <div class="fbot"><span>© 2026 Monaco</span><span>En delstat i Den Demokratiske Republikken Sveits på Minecraft-serveren Skogliv. Ikke en ekte myndighet.</span></div>
 </div></footer>
 
 <script>
 {
-const FLAG=['GGGGGGGGGGGGGGGGGGGG','GGGGGGGGGGGGGGGGGGGG','GGoooooGGGGGGoooooGG','GGoRRRRoGGGGoRRRRoGG','GGoRRRRoGGGGoRRRRoGG','GGoRRRRoGGGGoRRRRoGG','GGoRRRRoGGGGoRRRRoGG','GGoRRRRoGGGGoRRRRoGG','GGoRRRRoGGGGoRRRRoGG','GGoRRRRoGGGGoRRRRoGG','GGoRRRRGGGGGGRRRRoGG','GGoRRRRGGGGGGRRRRoGG','GGoRRRoGGGGGGoRRRoGG','GGoRRRoGGGGGGoRRRoGG','GGoRRoGGGGGGGGoRRoGG','GGoRRoGGGGGGGGoRRoGG','GGoRoGGGGGGGGGGoRoGG','GGoRoGGGGGGGGGGoRoGG','GGGGGGGGGGGGGGGGGGGG','GGGGGGGGGGGGGGGGGGGG','GGGWGGGGGGGGGGGGWGGG','GGGWGGGGGGGGGGGGWGGG','GGGWWGGGGGGGGGGWWGGG','GGGWWGGGGGGGGGGWWGGG','GGGWWWGGGGGGGGWWWGGG','GGGWWWGGGGGGGGWWWGGG','GGGWWWWGGGGGGWWWWGGG','GGGWWWWGGGGGGWWWWGGG','GGGWWWWGGGGGGWWWWGGG','GGGWWWWGGGGGGWWWWGGG','GGGWWWWGGGGGGWWWWGGG','GGGWWWWGGGGGGWWWWGGG','GGGWWWWGGGGGGWWWWGGG','GGGWWWWGGGGGGWWWWGGG','GGGWWWWGGGGGGWWWWGGG','GGGGGGGGGGGGGGGGGGGG','GGGGGGGGGGGGGGGGGGGG','GGGGGGGGGGGGGGGGGGGG'];
+const FLAG=Array(40).fill('RRRRRRRRRRWWWWWWWWWW');
 const FC={G:'#e1aa27',o:'#bf8418',R:'#8a1010',W:'#efeee9'};
 const flagRects=(ox,oy,p,F=FLAG,C=FC)=>F.map((row,y)=>[...row].map((c,x)=>`<rect x="${ox+x*p}" y="${oy+y*p}" width="${p+.3}" height="${p+.3}" fill="${C[c]}"/>`).join('')).join('');
 const SVFLAG=['GGGGGGGGGGGGGGGGGGGG','GGGGGGGGGGGGGGGGGGGG','GGGGGGWGGGGGGWGGGGGG','GGGGGGWGGGGGGWGGGGGG','WGGGGWWWGGGGWWWGGGGW','WGGGGWWWGGGGWWWGGGGW','WWGGWWWWWGGWWWWWGGWW','WWWWWWWWWWWWWWWWWWWW','WWWWWWWWWTTWWWWWWWWW','WWWWWWWWTTTTWWWWWWWW','WWWWWWWWTTTTWWWWWWWW','WWWWWWWTTTTTTWWWWWWW','WWWWTTWTTTTTTWTTWWWW','WWWTTTTTTTTTTTTTTWWW','WWWWTTTTTGGTTTTTWWWW','WWTWTTTGGGGGGTTTWTWW','WTTTTTGGGGGGGGTTTTTW','WTTTTGGGGGGGGGGTTTTW','WWTTTGGGGGGGGGGTTTWW','WWWTGGGGGGGGGGGGTWWW','WWWTGGGGGGGGGGGGTWWW','WWTTTGGGGGGGGGGTTTWW','WTTTTGGGGGGGGGGTTTTW','WTTTTTGGGGGGGGTTTTTW','WWTWTTTGGGGGGTTTWTWW','WWWWTTTTTGGTTTTTWWWW','WWWTTTTTTTTTTTTTTWWW','WWWWTTWTTTTTTWTTWWWW','WWWWWWWTTTTTTWWWWWWW','WWWWWWWWTTTTWWWWWWWW','WWWWWWWWTTTTWWWWWWWW','WWWWWWWWWTTWWWWWWWWW','WWWWWWWWWWWWWWWWWWWW','WWGGWWWWWGGWWWWWGGWW','WGGGGWWWGGGGWWWGGGGW','WGGGGWWWGGGGWWWGGGGW','GGGGGGWGGGGGGWGGGGGG','GGGGGGWGGGGGGWGGGGGG','GGGGGGGGGGGGGGGGGGGG','GGGGGGGGGGGGGGGGGGGG'];
@@ -301,15 +316,16 @@ const icons={
   crown:'<path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z"/>',
   alert:'<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/>',
   id:'<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M14 10h4M14 14h4M6 16h6"/>',
+  shop:'<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V5h6v3M3 13h18"/>',
   search:'<circle cx="10" cy="10" r="6"/><path d="M15 15l6 6"/>'
 };
 const S=[
-  {t:'Hvilken ambassade er ansvarlig for meg?',d:'Søk opp byen din og se hvilken av St. Somniums ambassader som er ansvarlig for deg.',c:['innbyggere','besokende'],i:'search',k:'ambassade ansvarlig by søk',m:'Svar med en gang',h:'#ansvar',a:'Søk opp byen din ›'},
-  {t:'Kjøp eiendom',d:'Kjøp en ferdig eiendom i St. Somnium. Du kan ikke bygge selv, men velge blant eiendommene som er til salgs.',c:['innbyggere'],i:'home',k:'eiendom kjøp hus bolig leilighet tomt',m:'Behandles på Rådhuset'},
-  {t:'Skaff borgerskap',d:'Slik får du borgerskap i St. Somnium. Hvordan avhenger av om du er med i en by fra før.',c:['innbyggere'],i:'id',k:'borgerskap borger skaff innbygger statsborger diplomat',m:'Åpen for alle',h:'#borgerskap',a:'Slik gjør du ›'},
-  {t:'Besøk byen',d:'Kom på besøk til St. Somnium i Skogliv. Én kommando tar deg rett til byen.',c:['besokende'],i:'map',k:'besøk besøke turist spawn town',m:'Åpen for alle',h:'#besok',a:'Slik kommer du hit ›'},
-  {t:'Meld fra om griefing',d:'Si fra hvis noe er ødelagt eller stjålet, så tar fyrsten saken.',c:['innbyggere','besokende'],i:'alert',k:'griefing meld',m:'Rask behandling'},
-  {t:'Møt fyrsten',d:'Be om audiens hos Fyrste larzzern på Rådhuset.',c:['innbyggere','besokende'],i:'crown',k:'fyrsten larzzern audiens',m:'Etter avtale'}
+  {t:'Hvilken ambassade er ansvarlig for meg?',d:'Søk opp byen din og se hvilken av Monacos ambassader som er ansvarlig for deg.',c:['innbyggere','besokende'],i:'search',k:'ambassade ansvarlig by søk',m:'Svar med en gang',h:'#ansvar',a:'Søk opp byen din ›'},
+  {t:'Kjøp eiendom',d:'Kjøp en ferdig eiendom i Monaco. Du kan ikke bygge selv, men velge blant eiendommene som er til salgs.',c:['innbyggere'],i:'home',k:'eiendom kjøp hus bolig leilighet tomt',m:'Behandles på Rådhuset'},
+  {t:'Skaff borgerskap',d:'Slik får du borgerskap i Monaco. Hvordan avhenger av om du er med i en by fra før.',c:['innbyggere'],i:'id',k:'borgerskap borger skaff innbygger statsborger diplomat',m:'Åpen for alle',h:'#borgerskap',a:'Slik gjør du ›'},
+  {t:'Bedriftsregisteret',d:'Skoglivs register over bedrifter og etater, et samarbeid mellom Den Demokratiske Republikken Sveits og Monaco.',c:['innbyggere','besokende'],i:'shop',k:'bedrift bedriftsregister bedriftsregisteret registrer butikk firma virksomhet organisasjonsnummer sveits',m:'Skoglivs register',h:'bedriftsregisteret/index.html',a:'Åpne registeret ›'},
+  {t:'Besøk byen',d:'Kom på besøk til Monaco i Skogliv. Én kommando tar deg rett til byen.',c:['besokende'],i:'map',k:'besøk besøke turist spawn town',m:'Åpen for alle',h:'#besok',a:'Slik kommer du hit ›'},
+  {t:'Meld fra om griefing',d:'Si fra hvis noe er ødelagt eller stjålet, så tar fyrsten saken.',c:['innbyggere','besokende'],i:'alert',k:'griefing meld',m:'Rask behandling'}
 ];
 let cat='alle',q='';
 const grid=document.getElementById('svc'),count=document.getElementById('count');
@@ -317,17 +333,22 @@ function render(){
   const ql=q.trim().toLowerCase();
   const list=S.filter(s=>(cat==='alle'||s.c.includes(cat))&&(!ql||(s.t+' '+s.d+' '+s.k).toLowerCase().includes(ql)));
   grid.innerHTML=list.length?list.map(s=>`<article class="s"><div class="ic"><svg viewBox="0 0 24 24">${icons[s.i]}</svg></div><h3>${s.t}</h3><p>${s.d}</p><div class="meta"><span>${s.m}</span><a href="${s.h||'#kontakt'}">${s.a||'Start tjenesten ›'}</a></div></article>`).join(''):'<div class="empty">Ingen tjenester passet søket ditt. Prøv et annet ord.</div>';
-  count.textContent=ql?`${list.length} treff`:'Alle tjenester i St. Somnium';
+  count.textContent=ql?`${list.length} treff`:'Alle tjenester i Monaco';
 }
 document.getElementById('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;document.querySelectorAll('#tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));render();});
 render();
 
 const E={
-  skogholm:{place:'Skogholm',sky:'#cfe6d8',far:'#7fae86',ground:'#3f7d3a',scene:'skog',img:'skogholm.webp',w:971,h:836,
-    adr:'Riksvei 115, retning øst',pre:'på',vei:['Skriv <code>/warp Skogholm</code>','Gå til høyre helt til du ser St. Somniums flagg på venstre side.']},
-  sommervalley:{place:'Sommervalley',sky:'#ffe7a8',far:'#c9d86a',ground:'#7fb43c',scene:'sol',img:'sommervalley.webp',w:1306,h:721,
+  skogholm:{place:'Skogholm',sky:'#cfe6d8',far:'#7fae86',ground:'#3f7d3a',scene:'skog',img:'skogholm.webp',w:515,h:750,
+    adr:'Riksvei 115, retning øst',pre:'på',vei:['Skriv <code>/warp Skogholm</code>','Gå til høyre helt til du ser Monacos flagg på venstre side.']},
+  sommervalley:{place:'Sommervalley',sky:'#ffe7a8',far:'#c9d86a',ground:'#7fb43c',scene:'sol',img:'sommervalley.webp',w:781,h:621,alt:'Inngangen til ambassaden i Sommervalley, med MONACO skrevet over døren og Monacos flagg på begge sider',
     adr:'Opebistangata',pre:'i',hostFlag:'sv',
-    inne:{lobby:{src:'sv-inne.webp',w:1167,h:663,alt:'Resepsjonen i ambassaden i Sommervalley, med skranke og sittegrupper',cap:'Resepsjonen'},mote:{src:'sv-mote.webp',w:791,h:579,alt:'Møterom med langt hvitt bord, stoler på begge sider og St. Somniums flagg ved enden',cap:'Møterommet'}},vei:['Skriv <code>/warp Sommervalley</code>','Gå rett frem og til venstre opp trappen.','Gå derfra to leiligheter frem til du ser St. Somniums flagg og et stort skilt.']}
+    inne:{lobby:{src:'sv-inne.webp',w:1167,h:663,alt:'Resepsjonen i ambassaden i Sommervalley, med skranke og sittegrupper',cap:'Resepsjonen'},mote:{src:'sv-mote.webp',w:1837,h:929,alt:'Møterom med langt hvitt bord, stoler langs bordet og Monacos flagg til venstre',cap:'Møterommet'}},vei:['Skriv <code>/warp Sommervalley</code>','Gå rett frem og til venstre opp trappen.','Gå derfra to leiligheter frem til du ser Monacos flagg og et stort skilt.']},
+  laspalmas:{place:'Las Palmas',img:'las-palmas.webp',w:1352,h:800,alt:'Et lite rosa trebygg med skiltet «Monacos Ambassade» og Monacos bannere ved døren, under kirsebærtrær i Las Palmas',
+    adr:'Ukjent adresse',pre:'på',ansvarlig:"Den Demokratiske Republikken Sveits' ambassade i Las Palmas",
+    info:'Dette er et lite bygg med skilt om hvordan du skaffer borgerskap i Monaco. Saker kan dessverre ikke tas opp her. Har du en sak, ta kontakt med Den Demokratiske Republikken Sveits\' ambassade i Las Palmas.',
+    svcs:[['Informasjon om borgerskap','Skiltene i bygget forklarer hvordan du skaffer borgerskap i Monaco.','id'],['Saker tas ikke opp her','Saker for Las Palmas tas av Den Demokratiske Republikken Sveits\' ambassade i Las Palmas.','alert']],
+    vei:['Skriv <code>/town spawn Las_Palmas</code>','Snu deg rundt og gå litt frem.','Følg stien til høyre helt til du ser et rosa trebygg markert med Monacos flagg, slik som på bildet.']}
 };
 function scene(e){
   let o=`<rect width="400" height="260" fill="${e.sky}"/>`;
@@ -340,22 +361,22 @@ function scene(e){
   [136,176,208,248].forEach(x=>o+=`<rect x="${x}" y="130" width="16" height="22" fill="#8fb6c9"/><rect x="${x}" y="164" width="16" height="22" fill="#8fb6c9"/>`);
   o+=`<rect x="186" y="170" width="28" height="40" fill="#5c0a0a"/><rect x="186" y="170" width="28" height="4" fill="#d9a521"/><rect x="170" y="206" width="60" height="4" fill="#c9c8c2"/>`;
   o+=`<rect x="318" y="88" width="3" height="122" fill="#555"/>`+flagRects(321,90,2);
-  return `<svg viewBox="0 0 400 260" shape-rendering="crispEdges" role="img" aria-label="Ambassadebygningen i ${e.place} med St. Somniums flagg">${o}</svg>`;
+  return `<svg viewBox="0 0 400 260" shape-rendering="crispEdges" role="img" aria-label="Ambassadebygningen i ${e.place} med Monacos flagg">${o}</svg>`;
 }
 function embPage(e){
-  const name=`St. Somniums ambassade i ${e.place}`;
-  const svcs=[
-    ['Hjelp til borgere','Borgere av St. Somnium som er i '+e.place+' kan få hjelp og råd her.','home'],
-    ['Besøk St. Somnium','Vil du reise til St. Somnium? Ambassaden hjelper deg med informasjon om besøk.','map'],
-    ['Kontakt med Rådhuset','Ambassaden formidler beskjeder mellom '+e.place+' og Rådhuset i St. Somnium.','crown']
+  const name=`Monacos ambassade i ${e.place}`;
+  const svcs=e.svcs||[
+    ['Hjelp til borgere','Borgere av Monaco som er i '+e.place+' kan få hjelp og råd her.','home'],
+    ['Besøk Monaco','Vil du reise til Monaco? Ambassaden hjelper deg med informasjon om besøk.','map'],
+    ['Kontakt med Rådhuset','Ambassaden formidler beskjeder mellom '+e.place+' og Rådhuset i Monaco.','crown']
   ];
   return `<div class="crumb wrap"><div class="in"><a href="#top">Hjem</a> › <a href="#ambassader">Ambassader</a> › ${e.place}</div></div>
   <section class="hero wrap emb-hero"><div class="in">
-    <div>${e.hostFlag?`<div class="hostflags"><svg class="flag" data-flag role="img" aria-label="St. Somniums flagg"></svg><svg class="flag" data-flag="${e.hostFlag}" role="img" aria-label="${e.place}s flagg"></svg><span>St. Somnium i ${e.place}</span></div>`:''}<span class="lab">Ambassade</span><h1>${name}</h1><p>Ambassaden representerer St. Somnium, og er kontoret for alle saker mellom ${e.place} og St. Somnium.</p><a class="btn" href="#kontakt">Kontakt ambassaden</a></div>
-    ${e.img?`<figure class="photo"><img src="${e.img}" alt="Ambassadebygningen i ${e.place}" width="${e.w}" height="${e.h}"><figcaption>Ambassadebygningen i ${e.place}</figcaption></figure>`:`<div class="scene">${scene(e)}</div>`}
+    <div>${e.hostFlag?`<div class="hostflags"><svg class="flag" data-flag role="img" aria-label="Monacos flagg"></svg><svg class="flag" data-flag="${e.hostFlag}" role="img" aria-label="${e.place}s flagg"></svg><span>Monaco i ${e.place}</span></div>`:''}<span class="lab">Ambassade</span><h1>${name}</h1>${e.info?`<p>${e.info}</p><a class="btn" href="#borgerskap">Slik får du borgerskap ›</a>`:`<p>Ambassaden representerer Monaco, en del av Den Demokratiske Republikken Sveits, og er kontoret for alle saker mellom ${e.place} og Monaco.</p><a class="btn" href="#kontakt">Kontakt ambassaden</a>`}</div>
+    ${e.img?`<figure class="photo"><img src="${e.img}" alt="${e.alt||'Ambassadebygningen i '+e.place}" width="${e.w}" height="${e.h}"><figcaption>Ambassadebygningen i ${e.place}</figcaption></figure>`:`<div class="scene">${scene(e)}</div>`}
   </div></section>
   ${e.inne?`<section class="band wrap"><div class="in">
-    <div class="sechead"><div><h2>Inne i ambassaden</h2><p style="max-width:68ch">Inni St. Somniums ambassade i ${e.place} har vi en resepsjon, hvor du kan ta opp det du trenger. Lengre oppe har vi intervjurom hvor du snakker direkte med en saksbehandler.</p></div></div>
+    <div class="sechead"><div><h2>Inne i ambassaden</h2><p style="max-width:68ch">Inni Monacos ambassade i ${e.place} har vi en resepsjon, hvor du kan ta opp det du trenger. Lengre oppe har vi intervjurom hvor du snakker direkte med en saksbehandler.</p></div></div>
     <figure class="photo"><img src="${e.inne.lobby.src}" alt="${e.inne.lobby.alt}" width="${e.inne.lobby.w}" height="${e.inne.lobby.h}" loading="lazy"><figcaption>${e.inne.lobby.cap}</figcaption></figure>
     <div class="inne" style="margin-top:clamp(24px,4vw,48px)">
       <figure class="photo"><img src="${e.inne.mote.src}" alt="${e.inne.mote.alt}" width="${e.inne.mote.w}" height="${e.inne.mote.h}" loading="lazy"><figcaption>${e.inne.mote.cap}</figcaption></figure>
@@ -364,22 +385,22 @@ function embPage(e){
     </div>
   </div></section>`:''}
   <section class="band wrap"><div class="in vei">
-    <div><h2>Veibeskrivelse</h2><p class="veiadr">Ambassaden ligger ${e.pre} <b>${e.adr}</b>.</p></div>
+    <div><h2>Veibeskrivelse</h2><p class="veiadr">${e.adr==='Ukjent adresse'?'Adressen er ukjent, men veibeskrivelsen tar deg dit.':`Ambassaden ligger ${e.pre} <b>${e.adr}</b>.`}</p></div>
     <ol class="steps">${e.vei.map(v=>`<li><span>${v.replace(/<code>(.*?)<\/code>/g,(m,c)=>`<code>${c}</code> <button class="ghost cp" type="button" data-copy="${c}">Kopier</button>`)}</span></li>`).join('')}</ol>
   </div></section>
   <section class="band wrap" style="padding-top:0"><div class="in">
-    <div class="sechead"><div><h2>Tjenester ved ambassaden</h2><p>Dette kan ambassaden i ${e.place} hjelpe deg med</p></div></div>
+    <div class="sechead"><div><h2>${e.info?'I bygget':'Tjenester ved ambassaden'}</h2><p>${e.info?'Dette finner du i bygget':'Dette kan ambassaden i '+e.place+' hjelpe deg med'}</p></div></div>
     <div class="svc">${svcs.map(s=>`<article class="s"><div class="ic"><svg viewBox="0 0 24 24">${icons[s[2]]}</svg></div><h3>${s[0]}</h3><p>${s[1]}</p></article>`).join('')}</div>
   </div></section>
   <section class="band wrap office"><div class="in">
     <div class="sechead"><div><h2>Om ambassaden</h2></div></div>
     <dl class="facts" style="margin:0">
-      <div><dt>Navn</dt><dd>${name}</dd></div>
+      <div><dt>Navn</dt><dd>${name}</dd></div>${e.ansvarlig?`<div><dt>Ansvarlig for saker</dt><dd>${e.ansvarlig}</dd></div>`:''}
       <div><dt>Sted</dt><dd>${e.place}</dd></div>
-      <div><dt>Representerer</dt><dd>St. Somnium, Skogliv</dd></div>
+      <div><dt>Representerer</dt><dd>Monaco, delstat i DDRS</dd></div>
       <div><dt>Statsoverhode</dt><dd>Fyrste larzzern</dd></div>
       <div><dt>Adresse</dt><dd>${e.adr}</dd></div>
-      <div><dt>Hører under</dt><dd>Rådhuset i St. Somnium</dd></div>
+      <div><dt>Hører under</dt><dd>Rådhuset i Monaco</dd></div>
     </dl>
     <a class="back" href="#ambassader">‹ Tilbake til alle ambassader</a>
   </div></section>`;
@@ -403,22 +424,22 @@ function isoScene(){
     }
     if(c.i===3&&c.j===3){const y=by-(c.h-1)*t*.7-hh;o+=`<rect x="${bx-1}" y="${y-58}" width="2.5" height="58" fill="#444"/>`+flagRects(bx+1.5,y-57,2);}
   }
-  return `<svg viewBox="0 0 400 300" role="img" aria-label="Kartillustrasjon av St. Somnium med byens flagg i midten">${o}</svg>`;
+  return `<svg viewBox="0 0 400 300" role="img" aria-label="Kartillustrasjon av Monaco med byens flagg i midten">${o}</svg>`;
 }
 function kartPage(){
   return `<div class="crumb wrap"><div class="in"><a href="#top">Hjem</a> › Kart</div></div>
   <section class="hero wrap emb-hero"><div class="in" style="grid-template-columns:minmax(0,1fr);max-width:720px">
-    <div><span class="lab">Kart</span><h1>Kart over St. Somnium</h1>
-      <p>Se St. Somnium på Skoglivs serverkart. Kartet åpnes rett på byen.</p>
+    <div><span class="lab">Kart</span><h1>Kart over Monaco</h1>
+      <p>Se Monaco på Skoglivs serverkart. Kartet åpnes rett på byen.</p>
       <div class="btnrow"><a class="btn" href="${MAP3D}" target="_blank" rel="noopener">Åpne kartet ›</a></div>
       <p class="note">Kartet åpnes i en ny fane på skogliv.no.</p>
     </div>
   </div></section>`;
 }
-const BYER_SV=['Alexandria','Sommervalley','Sveits','Macao','Eplemos','Norge','Las Palmas','Opebistan','Eastside'];
+const BYER_SV=['Alexandria','Sommervalley','Macao','Eplemos','Norge','Opebistan','Eastside'];
 const BYER=['Skogholm','Byskogen','Baguette City','Skogsbukta','Town of Asgard','Magic world','Cherry Town','skogen city','kiki','Sør-Fron','Kjøttbolle Empire',
   'Nederland','Salat','gnome town','Abyggere','VeloCity','LunarValley','MegaTown','Aulaen','city','freemir team','Papua Ny-Guinea'];
-const ANSVAR=[...BYER_SV.map(by=>({by,amb:'sommervalley'})),...BYER.map(by=>({by,amb:'skogholm'}))];
+const ANSVAR=[...BYER_SV.map(by=>({by,amb:'sommervalley'})),...BYER.map(by=>({by,amb:'skogholm'})),{by:'Las Palmas',amb:'laspalmas'}];
 ANSVAR.find(c=>c.by==='Alexandria').post={navn:'Fyrste larzzerns skyskraper i Alexandria',adr:'Sentrum 8'};
 const OVRIGE={by:'Øvrige byer',amb:'skogholm'};
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -428,21 +449,24 @@ function ansvarPage(){
   <section class="hero wrap" style="padding-block:clamp(28px,4vw,56px)"><div class="in" style="padding:0;max-width:820px;margin-inline:auto">
     <span class="lab" style="color:var(--red);font-weight:500">Tjeneste</span>
     <h1 style="margin:6px 0 10px">Hvilken ambassade er ansvarlig for meg?</h1>
-    <p style="color:var(--soft);margin:0 0 20px">Skriv inn byen du bor i, så ser du hvilken av St. Somniums ambassader som er ansvarlig for deg.</p>
+    <p style="color:var(--soft);margin:0 0 20px">Skriv inn byen du bor i, så ser du hvilken av Monacos ambassader som er ansvarlig for deg.</p>
     <form class="search" id="aform" role="search"><input id="aq" type="search" placeholder="Skriv navnet på byen din" aria-label="Byen din" autocomplete="off"><button type="submit">Finn ambassade</button></form>
     <div class="quick" id="asug" aria-label="Forslag"></div>
     <div id="ares" aria-live="polite" style="margin-top:24px"></div>
   </div></section>`;
 }
+const isDDRS=n=>n.length>=2&&['sveits','ddrs','den demokratiske republikken sveits'].some(x=>x.startsWith(n))&&!ANSVAR.some(c=>norm(c.by).startsWith(n));
 function ansvarSetup(){
   const f=document.getElementById('aform'),qi=document.getElementById('aq'),out=document.getElementById('ares');
   const show=v=>{
     const n=v===OVRIGE?'-':norm(v);if(!n){out.innerHTML='';return;}
     let html;
-    if(v===OVRIGE){const e=E[OVRIGE.amb];html=`<div class="ares ok"><small>Ansvarlig ambassade for øvrige byer</small><h3>St. Somniums ambassade i ${esc(e.place)}</h3><p>Byer som ikke står på listen, hører under Øvrige byer. Du kan kontakte ambassaden i ${esc(e.place)}, eller eventuelt dra til St. Somnium eller kontakte Fyrste larzzern.</p><dl class="adr"><div><dt>Besøksadresse</dt><dd>${esc(e.adr)}, ${esc(e.place)}</dd></div></dl><a class="btn" href="#${OVRIGE.amb}">Gå til ambassaden ›</a></div>`;}
-    else if(n==='st. somnium'||n==='somnium'){html=`<div class="ares ok"><small>Ansvarlig</small><h3>Rådhuset i St. Somnium</h3><p>Du bor i St. Somnium, så det er Rådhuset som er ansvarlig for deg, ikke en ambassade.</p><a class="btn" href="#radhuset">Gå til Rådhuset ›</a></div>`;}
+    if(v===OVRIGE){const e=E[OVRIGE.amb];html=`<div class="ares ok"><small>Ansvarlig ambassade for øvrige byer</small><h3>Monacos ambassade i ${esc(e.place)}</h3><p>Byer som ikke står på listen, hører under Øvrige byer. Du kan kontakte ambassaden i ${esc(e.place)}, eller eventuelt dra til Monaco eller kontakte Fyrste larzzern.</p><dl class="adr"><div><dt>Besøksadresse</dt><dd>${esc(e.adr)}, ${esc(e.place)}</dd></div></dl><a class="btn" href="#${OVRIGE.amb}">Gå til ambassaden ›</a></div>`;}
+    else if(isDDRS(n)){html=`<div class="ares ok"><small>Ansvarlig for Sveits</small><h3>Representasjonshuset i DDRS</h3><p>Monaco er en delstat i Den Demokratiske Republikken Sveits. Kontaktpunktet mellom Monaco og DDRS blir Representasjonshuset i DDRS. Det er ikke bygget ennå, så inntil videre er det Rådhuset i Monaco som tar disse sakene.</p><a class="btn" href="#radhuset">Gå til Rådhuset ›</a> <a class="btn2" href="#ddrs">Om avtalen med DDRS ›</a></div>`;}
+    else if(n==='monaco'||n==='st. somnium'||n==='somnium'){html=`<div class="ares ok"><small>Ansvarlig</small><h3>Rådhuset i Monaco</h3><p>Du bor i Monaco, så det er Rådhuset som er ansvarlig for deg, ikke en ambassade.</p><a class="btn" href="#radhuset">Gå til Rådhuset ›</a></div>`;}
     else{const c=ANSVAR.find(x=>norm(x.by)===n)||ANSVAR.find(x=>norm(x.by).startsWith(n));
-      if(c){const e=E[c.amb];html=`<div class="ares ok"><small>Ansvarlig ambassade for ${esc(c.by)}</small><h3>St. Somniums ambassade i ${esc(e.place)}</h3><p>Det er denne ambassaden du skal kontakte hvis du bor i ${esc(c.by)}.</p>${c.post?`<dl class="adr"><div><dt>Postadresse</dt><dd>${esc(c.post.navn)}<br>${esc(c.post.adr)}</dd></div><div><dt>Besøksadresse</dt><dd>St. Somniums ambassade i ${esc(e.place)}<br>${esc(e.adr)}</dd></div></dl>`:`<dl class="adr"><div><dt>Besøksadresse</dt><dd>${esc(e.adr)}, ${esc(e.place)}</dd></div></dl>`}<a class="btn" href="#${c.amb}">Gå til ambassaden ›</a></div>`;}
+      if(c&&E[c.amb].ansvarlig){const e=E[c.amb];html=`<div class="ares ok"><small>Ansvarlig for ${esc(c.by)}</small><h3>${esc(e.ansvarlig)}</h3><p>Saker for ${esc(c.by)} tas av ${esc(e.ansvarlig)}. Monaco har et lite bygg i byen med informasjon om borgerskap, men saker kan ikke tas opp der.</p><dl class="adr"><div><dt>Besøksadresse</dt><dd>Monacos ambassade i ${esc(e.place)}<br>${esc(e.adr)}</dd></div></dl><a class="btn" href="#${c.amb}">Se veibeskrivelse ›</a></div>`;}
+      else if(c){const e=E[c.amb];html=`<div class="ares ok"><small>Ansvarlig ambassade for ${esc(c.by)}</small><h3>Monacos ambassade i ${esc(e.place)}</h3><p>Det er denne ambassaden du skal kontakte hvis du bor i ${esc(c.by)}.</p>${c.post?`<dl class="adr"><div><dt>Postadresse</dt><dd>${esc(c.post.navn)}<br>${esc(c.post.adr)}</dd></div><div><dt>Besøksadresse</dt><dd>Monacos ambassade i ${esc(e.place)}<br>${esc(e.adr)}</dd></div></dl>`:`<dl class="adr"><div><dt>Besøksadresse</dt><dd>${esc(e.adr)}, ${esc(e.place)}</dd></div></dl>`}<a class="btn" href="#${c.amb}">Gå til ambassaden ›</a></div>`;}
       else{show(OVRIGE);return;}}
     out.innerHTML=html;
   };
@@ -451,8 +475,8 @@ function ansvarSetup(){
     const n=norm(qi.value);
     if(!n){sug.innerHTML='';return;}
     const hit=ANSVAR.filter(c=>norm(c.by).startsWith(n)||norm(c.by).split(/[\s-]+/).some(w=>w.startsWith(n))).sort((a,b)=>norm(b.by).startsWith(n)-norm(a.by).startsWith(n)).slice(0,10);
-    const isSom=n==='st. somnium'||n==='somnium';
-    sug.innerHTML=isSom?'':(hit.map(c=>`<button type="button" data-by="${esc(c.by)}">${esc(c.by)}</button>`).join('')+(hit.length?'':`<button type="button" data-ovrige>Øvrige byer</button>`));
+    const isSom=n==='monaco'||n==='st. somnium'||n==='somnium',isSv=isDDRS(n)||'sveits'.startsWith(n);
+    sug.innerHTML=isSom?'':((isSv?'<button type="button" data-by="Sveits">Sveits</button>':'')+hit.map(c=>`<button type="button" data-by="${esc(c.by)}">${esc(c.by)}</button>`).join('')+(hit.length||isSv?'':`<button type="button" data-ovrige>Øvrige byer</button>`));
   };
   sug.addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;if(b.hasAttribute('data-ovrige')){show(OVRIGE);}else{qi.value=b.dataset.by;show(b.dataset.by);}sug.innerHTML='';});
   qi.addEventListener('input',suggest);
@@ -463,59 +487,104 @@ function ansvarSetup(){
 function radhusPage(){
   return `<div class="crumb wrap"><div class="in"><a href="#top">Hjem</a> › Rådhuset</div></div>
   <section class="hero wrap emb-hero"><div class="in">
-    <div><span class="lab">Rådhuset</span><h1>Rådhuset i St. Somnium</h1>
-      <p>Rådhuset er stedet der St. Somnium styres. Her har Fyrste larzzern sitt kontor, og herfra ledes byen på Minecraft-serveren Skogliv.</p>
+    <div><span class="lab">Rådhuset</span><h1>Rådhuset i Monaco</h1>
+      <p>Rådhuset er stedet der Monaco styres. Her har Fyrste larzzern sitt kontor, og herfra ledes byen på Minecraft-serveren Skogliv.</p>
       <a class="btn" href="#kontakt">Kontakt Rådhuset</a></div>
-    <figure class="photo"><img src="radhus-ute.webp" alt="Rådhuset i St. Somnium sett utenfra" width="723" height="405"><figcaption>Rådhuset sett utenfra</figcaption></figure>
+    <figure class="photo"><img src="radhus-ute.webp" alt="Rådhuset i Monaco sett utenfra" width="1255" height="810"><figcaption>Rådhuset sett utenfra</figcaption></figure>
   </div></section>
   <section class="band wrap"><div class="in">
     <div class="sechead"><div><h2>Dette skjer på Rådhuset</h2><p>Rådhuset tar seg av byens viktigste saker</p></div></div>
     <div class="svc">
       <article class="s"><div class="ic"><svg viewBox="0 0 24 24">${icons.crown}</svg></div><h3>Fyrstens kontor</h3><p>Fyrste larzzern har sitt kontor her og har det siste ordet i alle saker om byen.</p></article>
-      <article class="s"><div class="ic"><svg viewBox="0 0 24 24">${icons.home}</svg></div><h3>Kjøp av eiendom</h3><p>I St. Somnium kjøper du ferdige eiendommer. Kjøp av eiendom behandles på Rådhuset.</p></article>
-      <article class="s"><div class="ic"><svg viewBox="0 0 24 24">${icons.map}</svg></div><h3>Ambassader</h3><p>Rådhuset har ansvar for St. Somniums ambassader i Skogholm og Sommervalley.</p></article>
+      <article class="s"><div class="ic"><svg viewBox="0 0 24 24">${icons.home}</svg></div><h3>Kjøp av eiendom</h3><p>I Monaco kjøper du ferdige eiendommer. Kjøp av eiendom behandles på Rådhuset.</p></article>
+      <article class="s"><div class="ic"><svg viewBox="0 0 24 24">${icons.map}</svg></div><h3>Ambassader</h3><p>Rådhuset har ansvar for Monacos ambassader i Skogholm, Sommervalley og Las Palmas.</p></article>
     </div>
   </div></section>
   <section class="band wrap office"><div class="in inne">
     <figure class="photo"><img src="radhus-inne.webp" alt="Inne i Rådhuset: trapp i mørkt tre opp til fyrstens kontor" width="1728" height="981" loading="lazy"><figcaption>Inne i Rådhuset</figcaption></figure>
     <div><h2>Inne i Rådhuset</h2><p style="color:var(--soft)">Trappen i mørkt tre leder opp til Fyrste larzzerns kontor.</p>
-    <blockquote>«Velkommen til St. Somnium. Vær snille mot hverandre og ta vare på byen.»<cite>Fyrste larzzern</cite></blockquote></div>
+    <blockquote>«Velkommen til Monaco. Vær snille mot hverandre og ta vare på byen.»<cite>Fyrste larzzern</cite></blockquote></div>
   </div></section>`;
 }
 function kontaktPage(){
   return `<div class="crumb wrap"><div class="in"><a href="#top">Hjem</a> › Kontakt</div></div>
   <section class="hero wrap emb-hero"><div class="in">
-    <div><span class="lab">Kontakt</span><h1>Kontakt St. Somnium</h1>
+    <div><span class="lab">Kontakt</span><h1>Kontakt Monaco</h1>
       <p>Du kan kontakte Fyrste larzzern i Skoglivs Discord-server. Bli med på serveren og send en melding til larzzern.</p>
+      <p>Monacos kunngjøringer kommer i en egen kanal under DDRS på Skoglivs Discord, når kanalen er opprettet.</p>
       <div class="btnrow"><a class="btn discord" href="https://discord.skogliv.no" target="_blank" rel="noopener">Bli med i Skoglivs Discord ›</a></div>
     </div>
-    <div class="portrait"><svg class="flag" data-flag aria-hidden="true"></svg><div><b>Fyrste larzzern</b><span>Fyrste av St. Somnium</span></div></div>
+    <div class="portrait"><svg class="flag" data-flag aria-hidden="true"></svg><div><b>Fyrste larzzern</b><span>Fyrste av Monaco</span></div></div>
   </div></section>
   <section class="band wrap"><div class="in">
     <div class="sechead"><div><h2>Andre steder å henvende seg</h2></div></div>
     <div class="svc">
-      <article class="s"><div class="ic"><svg viewBox="0 0 24 24">${icons.crown}</svg></div><h3>Rådhuset</h3><p>Byens styre i St. Somnium.</p><div class="meta"><span>St. Somnium</span><a href="#radhuset">Gå til Rådhuset ›</a></div></article>
+      <article class="s"><div class="ic"><svg viewBox="0 0 24 24">${icons.crown}</svg></div><h3>Rådhuset</h3><p>Byens styre i Monaco.</p><div class="meta"><span>Monaco</span><a href="#radhuset">Gå til Rådhuset ›</a></div></article>
       <article class="s"><div class="ic"><svg viewBox="0 0 24 24">${icons.map}</svg></div><h3>Ambassaden i Skogholm</h3><p>${E.skogholm.adr}, Skogholm.</p><div class="meta"><span>Skogholm</span><a href="#skogholm">Åpne siden ›</a></div></article>
       <article class="s"><div class="ic flagic"><svg class="flag" data-flag="sv" role="img" aria-label="Sommervalleys flagg"></svg></div><h3>Ambassaden i Sommervalley</h3><p>${E.sommervalley.adr}, Sommervalley.</p><div class="meta"><span>Sommervalley</span><a href="#sommervalley">Åpne siden ›</a></div></article>
+      <article class="s"><div class="ic"><svg viewBox="0 0 24 24">${icons.home}</svg></div><h3>Representasjonshuset i DDRS</h3><p>Kontaktpunkt mellom Monaco og DDRS. Kommer snart.</p><div class="meta"><span>DDRS</span><a href="#ddrs">Om avtalen ›</a></div></article>
     </div>
   </div></section>`;
 }
 // global search
 const PAGES=[
-  {t:'Om byen',d:'Hva St. Somnium er, og hvem som styrer byen',h:'#om',k:'om byen st somnium info'},
-  {t:'Innbyggere',d:'Tjenester for deg som bor i St. Somnium',h:'#innbyggere',k:'innbyggere bo borger'},
-  {t:'Besøkende',d:'For deg som vil besøke St. Somnium',h:'#besokende',k:'besøkende besøk turist'},
+  {t:'Om byen',d:'Hva Monaco er, og hvem som styrer byen',h:'#om',k:'om byen monaco st somnium info'},
+  {t:'Innbyggere',d:'Tjenester for deg som bor i Monaco',h:'#innbyggere',k:'innbyggere bo borger'},
+  {t:'Besøkende',d:'For deg som vil besøke Monaco',h:'#besokende',k:'besøkende besøk turist'},
   {t:'Kontakt',d:'Kontakt Fyrste larzzern i Skoglivs Discord',h:'#kontakt',k:'kontakt discord melding'},
-  {t:'Kart',d:'St. Somnium på Skoglivs serverkart',h:'#kart',k:'kart map'},
+  {t:'Bedriftsregisteret',d:'Skoglivs register, et samarbeid mellom Den Demokratiske Republikken Sveits og Monaco',h:'bedriftsregisteret/index.html',k:'bedriftsregister bedrifter bedrift butikk firma virksomhet register'},
+  {t:'Monaco og DDRS',d:'Monaco er en delstat i Den Demokratiske Republikken Sveits',h:'#ddrs',k:'ddrs sveits avtale delstat demokratiske republikken keiser sundiin innlemmelse'},
+  {t:'Kart',d:'Monaco på Skoglivs serverkart',h:'#kart',k:'kart map'},
   {t:'Byens regler',d:'Byreglene kommer snart',h:'#regler',k:'regler lov'}
 ];
 const SEVERDIGHETER=[
   {t:'Rådhuset',d:'Byens styre, med Fyrste larzzerns kontor',h:'#radhuset',k:'rådhus rådhuset fyrste kontor'},
   {t:'Fyret',d:'Den mest merkbare serverdigheten, med Fyrbrua fra Hovedøya',h:'#fyret',k:'fyr fyret fyrtårn hav fyrbrua'},
   {t:'Kumlokket',d:'Et stort hull som går under bakken videre til en hall',h:'#kumlokket',k:'kum kumlokk kumlokket sjakt hall under bakken'},
-  {t:'Somniumbrua',d:'Brua fra Vestveien til Hovedøya',h:'#somniumbrua',k:'somniumbrua brua bro bru vestveien'},
-  {t:'Froskedammen',d:'En liten dam ved Fyrbrua, med en søt liten frosk',h:'#froskedammen',k:'froskedammen frosk dam'}
+  {t:'Monacobrua',d:'Brua fra Vestveien til Hovedøya',h:'#monacobrua',k:'monacobrua somniumbrua brua bro bru vestveien'},
+  {t:'Froskedammen',d:'En liten dam ved Fyrbrua, med en søt liten frosk',h:'#froskedammen',k:'froskedammen frosk dam'},
+  {t:'Monacoportalen',d:'Inngangen til byens nettverk under bakken, med møter og kontorer',h:'#monacoportalen',k:'monacoportalen somniumportalen portal portalen nettverk under bakken møter kontorer inngang'}
 ];
+function ddrsPage(){
+  const c=(i,t,d)=>`<article class="s"><div class="ic"><svg viewBox="0 0 24 24">${icons[i]}</svg></div><h3>${t}</h3><p>${d}</p></article>`;
+  return `<div class="crumb wrap"><div class="in"><a href="#top">Hjem</a> › <a href="#om">Om byen</a> › Monaco og DDRS</div></div>
+  <section class="hero wrap" style="padding-block:clamp(28px,4vw,56px)"><div class="in" style="padding:0">
+    <span class="lab" style="color:var(--red);font-weight:500">Om byen</span>
+    <h1 style="margin:6px 0 12px;max-width:20ch">Monaco og DDRS</h1>
+    <p style="color:var(--soft);max-width:64ch;margin:0">Monaco er en delstat i Den Demokratiske Republikken Sveits (DDRS). Avtalen om innlemmelse ble inngått mellom Fyrste larzzern for Monaco og Keiser Sundiin for DDRS. Her er de viktigste punktene.</p>
+  </div></section>
+  <section class="band wrap"><div class="in">
+    <div class="svc">
+      ${c('crown','Selvstyre','Monaco bestemmer selv i interne saker, som nye hus, bygging og utvidelse av byen. Byen er fortsatt registrert som egen by i Towny.')}
+      ${c('alert','Godkjennes av DDRS','Å slutte seg til en nasjon, større samarbeid med andre byer, større diplomatiske avtaler og nye eller endrede byregler må godkjennes av DDRS først.')}
+      ${c('map','Ambassader','Monaco varsler DDRS før en ny ambassade åpnes. Ambassadene har skilt om at de tilhører Monaco, en del av DDRS. Andre byers ambassader til Monaco ligger i DDRS.')}
+      ${c('home','Representasjonshuset','Monaco får et representasjonshus i DDRS som kontaktpunkt mellom de to. Huset bygges og drives sammen. Det kommer snart.')}
+      ${c('search','Kunngjøringer','Monacos kunngjøringer kommer i en egen kanal under DDRS på Skoglivs Discord. Det er bare byens ledelse som kan skrive der.')}
+      ${c('id','Egen identitet','Monaco beholder sin egen nettside, sitt eget personregister og sin egen byggestil.')}
+    </div>
+  </div></section>
+  <section class="band wrap office"><div class="in">
+    <dl class="facts" style="margin:0">
+      <div><dt>Delstat i</dt><dd>Den Demokratiske Republikken Sveits</dd></div>
+      <div><dt>Monaco representert ved</dt><dd>Fyrste larzzern</dd></div>
+      <div><dt>DDRS representert ved</dt><dd>Keiser Sundiin</dd></div>
+      <div><dt>Fiendebyer</dt><dd>DDRS fører en offentlig liste over fiendebyer</dd></div>
+    </dl>
+    <a class="back" href="#om">‹ Tilbake til Om byen</a>
+  </div></section>`;
+}
+function portalPage(){
+  return `<div class="crumb wrap"><div class="in"><a href="#top">Hjem</a> › Serverdigheter › Monacoportalen</div></div>
+  <section class="hero wrap emb-hero"><div class="in">
+    <div><span class="lab">Serverdighet</span><h1>Monacoportalen</h1>
+      <p>Monacoportalen er et nettverk under bakken, der byen har møter, kontorer og mer. Huset på bildet er inngangen til nettverket. Nettverket ligger under bakken for å spare plass på øya.</p></div>
+    <figure class="photo"><img src="portalen.webp" alt="Inngangshuset til Monacoportalen i solnedgang: et høyt hus i mørkt tre og stein ved sjøen, med skiltet «Monaco-portalen» ved døren" width="978" height="921"><figcaption>Inngangen til Monacoportalen</figcaption></figure>
+  </div></section>
+  <section class="band wrap office"><div class="in inne">
+    <figure class="photo"><img src="portalen-skilt.webp" alt="Skilt på veggen: Hva er egentlig Monacoportalen? Monacoportalen er et nettverk under bakken, der byen har møter, kontorer og mer. Dette huset virker som en inngang til dette nettverket. Nettverket er under bakken for å spare plass på øya." width="829" height="688" loading="lazy"><figcaption>Skiltene ved inngangen</figcaption></figure>
+    <div><h2>Hva er egentlig Monacoportalen?</h2><p style="color:var(--soft)">Skiltene ved inngangen forklarer det: Monacoportalen er et nettverk under bakken, der byen har møter, kontorer og mer. Huset virker som en inngang til nettverket.</p></div>
+  </div></section>`;
+}
 function froskPage(){
   return `<div class="crumb wrap"><div class="in"><a href="#top">Hjem</a> › Serverdigheter › Froskedammen</div></div>
   <section class="hero wrap emb-hero"><div class="in">
@@ -526,54 +595,56 @@ function froskPage(){
   </div></section>`;
 }
 function bruPage(){
-  return `<div class="crumb wrap"><div class="in"><a href="#top">Hjem</a> › Serverdigheter › Somniumbrua</div></div>
+  return `<div class="crumb wrap"><div class="in"><a href="#top">Hjem</a> › Serverdigheter › Monacobrua</div></div>
   <section class="hero wrap emb-hero"><div class="in">
-    <div><span class="lab">Serverdighet</span><h1>Somniumbrua</h1>
-      <p>Somniumbrua er ei bru som går fra Vestveien til Hovedøya. Vestveien er en vei som går helt fra Skoglivs spawn til verdens grense. Midt på denne veien finner du Somniumbrua.</p></div>
-    <figure class="photo"><img src="somniumbrua.webp" alt="Inngangen til Somniumbrua, med St. Somniums flagg og skilt på begge sider og en lang trebru ut over vannet" width="1304" height="974"><figcaption>Inngangen til Somniumbrua</figcaption></figure>
+    <div><span class="lab">Serverdighet</span><h1>Monacobrua</h1>
+      <p>Monacobrua er ei bru som går fra Vestveien til Hovedøya. Vestveien er en vei som går helt fra Skoglivs spawn til verdens grense. Midt på denne veien finner du Monacobrua.</p></div>
+    <figure class="photo"><img src="somniumbrua.webp" alt="Inngangen til Monacobrua, med Monacos flagg og skilt på begge sider og en lang trebru ut over vannet" width="1100" height="829"><figcaption>Inngangen til Monacobrua</figcaption></figure>
   </div></section>`;
 }
 function omPage(){
   return `<div class="crumb wrap"><div class="in"><a href="#top">Hjem</a> › Om byen</div></div>
   <section class="hero wrap" style="padding-block:clamp(28px,4vw,56px) 0"><div class="in" style="padding:0">
     <span class="lab" style="color:var(--red);font-weight:500">Om byen</span>
-    <h1 style="margin:6px 0 12px;max-width:16ch">Om St. Somnium</h1>
-    <p style="color:var(--soft);max-width:62ch;margin:0 0 28px">St. Somnium er en moderne by på Minecraft-serveren Skogliv. Byen styres av Fyrste larzzern fra Rådhuset, og har egne ambassader i Skogholm og Sommervalley.</p>
-    <figure class="photo ombilde"><img src="om-byen.webp" alt="Rådhuset i St. Somnium om natten, med byens gule og røde bannere på veggene" width="1271" height="877"><figcaption>Rådhuset i St. Somnium om natten, med byens bannere</figcaption></figure>
+    <h1 style="margin:6px 0 12px;max-width:16ch">Om Monaco</h1>
+    <p style="color:var(--soft);max-width:62ch;margin:0 0 28px">Monaco er en moderne by på Minecraft-serveren Skogliv, og en delstat i Den Demokratiske Republikken Sveits, med fullt selvstyre i egne saker som bygging, eiendom og utvidelse av byen. Byen styres av Fyrste larzzern fra Rådhuset, og har egne ambassader i Skogholm, Sommervalley og Las Palmas.</p>
+    <figure class="photo ombilde"><img src="om-byen.webp" alt="Rådhuset i Monaco i solnedgang, sett nedenfra, med tårn i blå stein og lykter på veggen" width="1318" height="813"><figcaption>Rådhuset i Monaco</figcaption></figure>
   </div></section>
   <section class="band wrap"><div class="in">
     <dl class="facts" style="margin:0">
       <div><dt>Server</dt><dd>Skogliv</dd></div>
       <div><dt>Styres av</dt><dd>Fyrste larzzern</dd></div>
+      <div><dt>Delstat i</dt><dd>Den Demokratiske Republikken Sveits (DDRS)</dd></div>
+      <div><dt>Byggestil</dt><dd>Monacos egen</dd></div>
       <div><dt>Eiendom</dt><dd>Du kjøper ferdige eiendommer, du bygger ikke selv</dd></div>
-      <div><dt>Ambassader</dt><dd>Skogholm og Sommervalley</dd></div>
-      <div><dt>Serverdigheter</dt><dd>Rådhuset, Fyret, Kumlokket, Somniumbrua og Froskedammen</dd></div>
-      <div><dt>Flagg</dt><dd>Gult med to røde og to hvite felt</dd></div>
+      <div><dt>Ambassader</dt><dd>Skogholm, Sommervalley og Las Palmas</dd></div>
+      <div><dt>Serverdigheter</dt><dd>Rådhuset, Fyret, Kumlokket, Monacobrua, Froskedammen og Monacoportalen</dd></div>
+      <div><dt>Flagg</dt><dd>Rødt på venstre halvdel og hvitt på høyre</dd></div>
     </dl>
-    <div class="btnrow" style="margin-top:24px"><a class="btn" href="#radhuset">Gå til Rådhuset ›</a><a class="btn2" href="#kart">Se kartet ›</a></div>
+    <div class="btnrow" style="margin-top:24px"><a class="btn" href="#radhuset">Gå til Rådhuset ›</a><a class="btn2" href="#ddrs">Om avtalen med DDRS ›</a><a class="btn2" href="#kart">Se kartet ›</a></div>
   </div></section>`;
 }
-const CMD='/town spawn St._Somnium';
+const CMD='/town spawn Monaco';
 const svcCards=list=>list.map(x=>`<article class="s"><div class="ic"><svg viewBox="0 0 24 24">${icons[x.i]}</svg></div><h3>${x.t}</h3><p>${x.d}</p><div class="meta"><span>${x.m}</span><a href="${x.h||'#kontakt'}">${x.a||'Start tjenesten ›'}</a></div></article>`).join('');
 const cmdBox=()=>`<div class="cmd"><code>${CMD}</code><button class="ghost" type="button" data-copy="${CMD}">Kopier</button></div>`;
 function besokPage(){
   return `<div class="crumb wrap"><div class="in"><a href="#top">Hjem</a> › <a href="#besokende">Besøkende</a> › Besøk byen</div></div>
   <section class="hero wrap emb-hero"><div class="in">
-    <div><span class="lab">Besøk byen</span><h1>Besøk St. Somnium</h1>
-      <p>Alle på Skogliv er velkomne til St. Somnium. Lim inn kommandoen under i chatten i spillet, så kommer du rett til byen.</p>
+    <div><span class="lab">Besøk byen</span><h1>Besøk Monaco</h1>
+      <p>Alle på Skogliv er velkomne til Monaco. Lim inn kommandoen under i chatten i spillet, så kommer du rett til byen.</p>
       ${cmdBox()}
-      <ol class="steps" style="margin-top:20px"><li>Trykk på «Kopier».</li><li>Åpne chatten i Minecraft på Skogliv og lim inn kommandoen.</li><li>Trykk Enter, så står du i St. Somnium.</li></ol>
+      <ol class="steps" style="margin-top:20px"><li>Trykk på «Kopier».</li><li>Åpne chatten i Minecraft på Skogliv og lim inn kommandoen.</li><li>Trykk Enter, så står du i Monaco.</li></ol>
     </div>
-    <figure class="photo"><img src="somniumbrua.webp" alt="Inngangen til Somniumbrua med St. Somniums flagg" width="1304" height="974"><figcaption>Velkommen til St. Somnium</figcaption></figure>
+    <figure class="photo"><img src="somniumbrua.webp" alt="Inngangen til Monacobrua med Monacos flagg" width="1100" height="829"><figcaption>Velkommen til Monaco</figcaption></figure>
   </div></section>`;
 }
 function borgerPage(){
   const opts=[
-    {id:'ingen',t:'Jeg er ikke med i en by',body:`<p>Da er det enkelt. Kontakt Fyrste larzzern, så får du borgerskap i St. Somnium, og eventuelt eiendom.</p><a class="btn" href="#kontakt">Kontakt larzzern ›</a>`},
-    {id:'forlate',t:'Jeg er med i en by, men vil forlate den',body:`<p>Vil du forlate byen din for å bli med i St. Somnium? Kontakt Fyrste larzzern, så fikser vi dette.</p><a class="btn" href="#kontakt">Kontakt larzzern ›</a>`},
-    {id:'beholde',t:'Jeg vil beholde byen min',body:`<p>Vil du ha borgerskap i St. Somnium uten å forlate byen din, går det slik:</p>
-      <ol class="steps"><li>Kontakt styret i byen din, og spør om de vil eie en ambassade i St. Somnium.</li><li>Sier de ja, ordner vi borgerskapet ved å snakke med ledelsen i byen din.</li><li>Du blir satt opp som diplomat fra byen din.</li></ol>
-      <div class="info"><b>Hva betyr det å være diplomat?</b><p>Du trenger ikke å jobbe for byen din. Men trenger en borger i St. Somnium hjelp fra byen du er medlem av, skal du kontakte styret der og være mellomledd. Fremtidige eiendommer blir også satt opp som ambassader.</p></div>
+    {id:'ingen',t:'Jeg er ikke med i en by',body:`<p>Da er det enkelt. Kontakt Fyrste larzzern, så får du borgerskap i Monaco, og eventuelt eiendom.</p><a class="btn" href="#kontakt">Kontakt larzzern ›</a>`},
+    {id:'forlate',t:'Jeg er med i en by, men vil forlate den',body:`<p>Vil du forlate byen din for å bli med i Monaco? Kontakt Fyrste larzzern, så fikser vi dette.</p><a class="btn" href="#kontakt">Kontakt larzzern ›</a>`},
+    {id:'beholde',t:'Jeg vil beholde byen min',body:`<p>Vil du ha borgerskap i Monaco uten å forlate byen din, går det slik:</p>
+      <ol class="steps"><li>Kontakt styret i byen din, og spør om de vil eie en ambassade i Monaco.</li><li>Sier de ja, ordner vi borgerskapet ved å snakke med ledelsen i byen din.</li><li>Du blir satt opp som diplomat fra byen din.</li></ol>
+      <div class="info"><b>Hva betyr det å være diplomat?</b><p>Du trenger ikke å jobbe for byen din. Men trenger en borger i Monaco hjelp fra byen du er medlem av, skal du kontakte styret der og være mellomledd. Fremtidige eiendommer blir også satt opp som ambassader.</p></div>
       <div class="fee"><span>Avgift</span><b>850,-</b></div>
       <p class="note">Mer informasjon får du ved å kontakte larzzern.</p>
       <a class="btn" href="#kontakt">Kontakt larzzern ›</a>`}
@@ -581,13 +652,13 @@ function borgerPage(){
   return `<div class="crumb wrap"><div class="in"><a href="#top">Hjem</a> › <a href="#innbyggere">Innbyggere</a> › Skaff borgerskap</div></div>
   <section class="hero wrap" style="padding-block:clamp(28px,4vw,56px)"><div class="in" style="padding:0;max-width:860px">
     <span class="lab" style="color:var(--red);font-weight:500">Tjeneste</span>
-    <h1 style="margin:6px 0 12px">Skaff borgerskap i St. Somnium</h1>
-    <p style="color:var(--soft);max-width:62ch;margin:0 0 24px">Hvordan du får borgerskap i St. Somnium avhenger av din tidligere borgerstatus. Velg det som passer for deg.</p>
+    <h1 style="margin:6px 0 12px">Skaff borgerskap i Monaco</h1>
+    <p style="color:var(--soft);max-width:62ch;margin:0 0 24px">Hvordan du får borgerskap i Monaco avhenger av din tidligere borgerstatus. Velg det som passer for deg.</p>
     <div class="valg" role="tablist">${opts.map((o,i)=>`<button type="button" role="tab" data-v="${o.id}" aria-selected="${i===0}">${o.t}</button>`).join('')}</div>
     ${opts.map((o,i)=>`<div class="valgbox" data-p="${o.id}"${i?' hidden':''}>${o.body}</div>`).join('')}
   </div></section>
   <section class="band wrap office"><div class="in" style="max-width:860px">
-    <h2 style="margin-bottom:12px">Kan jeg eie eiendom i andre byer når jeg er med i St. Somnium?</h2>
+    <h2 style="margin-bottom:12px">Kan jeg eie eiendom i andre byer når jeg er med i Monaco?</h2>
     <p style="color:var(--soft);margin:0">Det spørs hvilken by det er snakk om. Mange byer tillater dette, men tar en liten avgift. Snakk med bystyret i den byen.</p>
   </div></section>`;
 }
@@ -600,7 +671,7 @@ function innbyggerePage(){
   <section class="hero wrap" style="padding-block:clamp(28px,4vw,56px) 8px"><div class="in" style="padding:0">
     <span class="lab" style="color:var(--red);font-weight:500">Innbyggere</span>
     <h1 style="margin:6px 0 12px">For innbyggere</h1>
-    <p style="color:var(--soft);max-width:62ch;margin:0">Bor du i St. Somnium, eller vil du gjøre det? Her finner du tjenestene for innbyggere, fra å kjøpe eiendom til å skaffe borgerskap.</p>
+    <p style="color:var(--soft);max-width:62ch;margin:0">Bor du i Monaco, eller vil du gjøre det? Her finner du tjenestene for innbyggere, fra å kjøpe eiendom til å skaffe borgerskap.</p>
   </div></section>
   <section class="band wrap"><div class="in"><div class="svc">${svcCards(S.filter(x=>x.c.includes('innbyggere')))}</div></div></section>`;
 }
@@ -609,7 +680,7 @@ function besokendePage(){
   <section class="hero wrap" style="padding-block:clamp(28px,4vw,56px) 8px"><div class="in" style="padding:0">
     <span class="lab" style="color:var(--red);font-weight:500">Besøkende</span>
     <h1 style="margin:6px 0 12px">For besøkende</h1>
-    <p style="color:var(--soft);max-width:62ch;margin:0 0 20px">Alle på Skogliv er velkomne til St. Somnium. Lim inn kommandoen i chatten i spillet, så kommer du rett til byen.</p>
+    <p style="color:var(--soft);max-width:62ch;margin:0 0 20px">Alle på Skogliv er velkomne til Monaco. Lim inn kommandoen i chatten i spillet, så kommer du rett til byen.</p>
     ${cmdBox()}
   </div></section>
   <section class="band wrap"><div class="in"><div class="svc">${svcCards(S.filter(x=>x.c.includes('besokende')))}</div></div></section>`;
@@ -629,10 +700,10 @@ function fyrPage(){
   return `<div class="crumb wrap"><div class="in"><a href="#top">Hjem</a> › Serverdigheter › Fyret</div></div>
   <section class="hero wrap emb-hero"><div class="in fyr">
     <div><span class="lab">Serverdighet</span><h1>Fyret</h1>
-      <p>Fyret er den mest merkbare serverdigheten i St. Somnium. Det går en bro fra Hovedøya til fyret, kjent som Fyrbrua. Lyset i fyret lyser hele døgnet rundt.</p>
+      <p>Fyret er den mest merkbare serverdigheten i Monaco. Det går en bro fra Hovedøya til fyret, kjent som Fyrbrua. Lyset i fyret lyser hele døgnet rundt.</p>
       <a class="btn" href="${MAP}?mapname=surface&zoom=8&x=17481&y=64&z=-164" target="_blank" rel="noopener">Se kartet ›</a>
       <p class="note">Kartet åpnes i en ny fane på skogliv.no, rett på fyret.</p></div>
-    <figure class="photo"><img src="fyret.webp" alt="Fyret: et rødt og hvitt fyrtårn på en liten øy i havet" width="308" height="547"><figcaption>Fyret i St. Somnium</figcaption></figure>
+    <figure class="photo"><img src="fyret.webp" alt="Fyret: et rødt og hvitt fyrtårn på en liten øy i havet" width="308" height="547"><figcaption>Fyret i Monaco</figcaption></figure>
   </div></section>`;
 }
 let pendingCity=null;
@@ -650,8 +721,8 @@ let pendingCity=null;
     const row=(href,t,d,attr='')=>`<a class="gr" href="${href}"${attr}><b>${t}</b><span>${d}</span></a>`;
     let h='';
     if(svc.length)h+=`<div class="gg"><h4>Tjenester</h4>${svc.map(x=>row(x.h||'#kontakt',esc(x.t),esc(x.d))).join('')}</div>`;
-    if(amb.length)h+=`<div class="gg"><h4>Ambassader</h4>${amb.map(([k,e])=>row('#'+k,'St. Somniums ambassade i '+esc(e.place),esc(e.adr))).join('')}</div>`;
-    if(by.length)h+=`<div class="gg"><h4>Byer</h4>${by.map(c=>row('#ansvar',esc(c.by),'Ansvarlig: ambassaden i '+esc(E[c.amb].place),` data-city="${esc(c.by)}"`)).join('')}</div>`;
+    if(amb.length)h+=`<div class="gg"><h4>Ambassader</h4>${amb.map(([k,e])=>row('#'+k,'Monacos ambassade i '+esc(e.place),esc(e.adr))).join('')}</div>`;
+    if(by.length)h+=`<div class="gg"><h4>Byer</h4>${by.map(c=>row('#ansvar',esc(c.by),'Ansvarlig: '+(E[c.amb].ansvarlig?esc(E[c.amb].ansvarlig):'ambassaden i '+esc(E[c.amb].place)),` data-city="${esc(c.by)}"`)).join('')}</div>`;
     if(sev.length)h+=`<div class="gg"><h4>Serverdigheter</h4>${sev.map(x=>row(x.h,esc(x.t),esc(x.d))).join('')}</div>`;
     if(pg.length)h+=`<div class="gg"><h4>Sider</h4>${pg.map(x=>row(x.h,esc(x.t),esc(x.d))).join('')}</div>`;
     if(!h)h=`<div class="gg"><h4>Ingen treff</h4><p class="gnone">Fant ingenting som passet «${esc(gi.value.trim())}». Prøv et annet ord.</p></div>`;
@@ -666,17 +737,17 @@ const homeEls=[...document.querySelectorAll('[data-home]')],embEl=document.getEl
 let view=null;
 const play=els=>els.forEach(x=>{x.classList.remove('enter');void x.offsetWidth;x.classList.add('enter');});
 function route(){
-  const P={kart:[kartPage,'Kart over St. Somnium'],ansvar:[ansvarPage,'Hvilken ambassade er ansvarlig for meg?'],radhuset:[radhusPage,'Rådhuset i St. Somnium'],kontakt:[kontaktPage,'Kontakt St. Somnium'],fyret:[fyrPage,'Fyret i St. Somnium'],kumlokket:[kumPage,'Kumlokket i St. Somnium'],om:[omPage,'Om St. Somnium'],somniumbrua:[bruPage,'Somniumbrua i St. Somnium'],froskedammen:[froskPage,'Froskedammen i St. Somnium'],besok:[besokPage,'Besøk St. Somnium'],innbyggere:[innbyggerePage,'For innbyggere i St. Somnium'],besokende:[besokendePage,'For besøkende i St. Somnium'],borgerskap:[borgerPage,'Skaff borgerskap i St. Somnium']};
+  const P={kart:[kartPage,'Kart over Monaco'],ansvar:[ansvarPage,'Hvilken ambassade er ansvarlig for meg?'],radhuset:[radhusPage,'Rådhuset i Monaco'],kontakt:[kontaktPage,'Kontakt Monaco'],fyret:[fyrPage,'Fyret i Monaco'],kumlokket:[kumPage,'Kumlokket i Monaco'],om:[omPage,'Om Monaco'],monacobrua:[bruPage,'Monacobrua i Monaco'],froskedammen:[froskPage,'Froskedammen i Monaco'],monacoportalen:[portalPage,'Monacoportalen i Monaco'],besok:[besokPage,'Besøk Monaco'],innbyggere:[innbyggerePage,'For innbyggere i Monaco'],besokende:[besokendePage,'For besøkende i Monaco'],borgerskap:[borgerPage,'Skaff borgerskap i Monaco'],ddrs:[ddrsPage,'Monaco og DDRS']};
   const h=location.hash.slice(1),pg=P[h],emb=E[h],e=pg||emb||null,next=e?h:'home',changed=view!==null&&view!==next;
-  if(e){if(view!==next){embEl.innerHTML=pg?pg[0]():embPage(emb);paintFlags(embEl);if(h==='ansvar')ansvarSetup();if(h==='borgerskap')borgerSetup();embEl.querySelectorAll('[data-copy]').forEach(c=>c.onclick=async()=>{try{await navigator.clipboard.writeText(c.dataset.copy);c.textContent='Kopiert!';}catch(_){c.textContent='Marker og kopier selv';}setTimeout(()=>c.textContent='Kopier',1800);});}homeEls.forEach(x=>x.hidden=true);embEl.hidden=false;document.title=pg?pg[1]:`St. Somniums ambassade i ${emb.place}`;window.scrollTo({top:0,behavior:'instant'});if(changed)play([embEl]);}
-  else{homeEls.forEach(x=>x.hidden=false);embEl.hidden=true;document.title='St. Somnium';
+  if(e){if(view!==next){embEl.innerHTML=pg?pg[0]():embPage(emb);paintFlags(embEl);if(h==='ansvar')ansvarSetup();if(h==='borgerskap')borgerSetup();embEl.querySelectorAll('[data-copy]').forEach(c=>c.onclick=async()=>{try{await navigator.clipboard.writeText(c.dataset.copy);c.textContent='Kopiert!';}catch(_){c.textContent='Marker og kopier selv';}setTimeout(()=>c.textContent='Kopier',1800);});}homeEls.forEach(x=>x.hidden=true);embEl.hidden=false;document.title=pg?pg[1]:`Monacos ambassade i ${emb.place}`;window.scrollTo({top:0,behavior:'instant'});if(changed)play([embEl]);}
+  else{homeEls.forEach(x=>x.hidden=false);embEl.hidden=true;document.title='Monaco';
     if(changed){play(homeEls);window.scrollTo({top:0,behavior:'instant'});}
     const t=h&&document.getElementById(h);if(t)requestAnimationFrame(()=>requestAnimationFrame(()=>t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})));}
   view=next;markNav();
 }
 const navLinks=[...document.querySelectorAll('.mnav a')];
 function markNav(id){
-  id=view==='home'?'':(({kart:'kart',ansvar:'tjenester',radhuset:'radhuset',kontakt:'kontakt',om:'om',innbyggere:'tjenester',besokende:'tjenester',besok:'tjenester',borgerskap:'tjenester'})[view]??(E[view]?'ambassader':''));
+  id=view==='home'?'':(({kart:'kart',ansvar:'tjenester',radhuset:'radhuset',kontakt:'kontakt',om:'om',innbyggere:'tjenester',besokende:'tjenester',besok:'tjenester',borgerskap:'tjenester',ddrs:'om'})[view]??(E[view]?'ambassader':''));
   navLinks.forEach(a=>a.getAttribute('href')==='#'+id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
 }
 const hdr=document.querySelector('header.main');

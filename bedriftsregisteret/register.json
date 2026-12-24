@@ -1,0 +1,31 @@
+{
+  "typer": {
+    "AS": { "navn": "Aksjeselskap" },
+    "ENK": { "navn": "Enkeltpersonforetak" },
+    "SE": { "navn": "Statlig etat", "merknad": "Må registreres av byeier" },
+    "FO": { "navn": "Flerstatligeid organisasjon" }
+  },
+  "enheter": [
+    {
+      "navn": "Bedriftsregisteret",
+      "type": "FO",
+      "orgnr": "000 000 001",
+      "eier": "Monaco, Den Demokratiske Republikken Sveits",
+      "adresse": "Sveits"
+    },
+    {
+      "navn": "Monaco",
+      "type": "SE",
+      "orgnr": "000 000 002",
+      "eier": "larzzern",
+      "adresse": "Monaco Rådhus, Hovedøya 1, Monaco"
+    },
+    {
+      "navn": "Den Demokratiske Republikken Sveits",
+      "type": "SE",
+      "orgnr": "000 000 003",
+      "eier": "Sundiin",
+      "adresse": "Sveits"
+    }
+  ]
+}
