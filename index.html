@@ -206,6 +206,14 @@ footer a:hover{color:#d7b06a}
 .brfeat img{width:100%;max-width:240px;justify-self:center}
 .brfeat p{color:var(--soft);margin:10px 0 20px;max-width:60ch}
 @media(max-width:700px){.brfeat{grid-template-columns:minmax(0,1fr)}.brfeat img{max-width:160px;grid-row:1}}
+.qa{display:grid;gap:10px;max-width:860px}
+.qa details{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:0 18px}
+.qa summary{cursor:pointer;list-style:none;padding:16px 28px 16px 0;font-weight:500;position:relative}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:"+";position:absolute;right:0;top:50%;transform:translateY(-50%);font-size:1.3em;color:var(--red)}
+.qa details[open] summary::after{content:"\2212"}
+.qa details p{margin:0 0 16px;color:var(--soft)}
+.qa code{background:var(--line);padding:1px 6px;border-radius:4px}
 </style>
 </head>
 <body>
@@ -288,12 +296,28 @@ footer a:hover{color:#d7b06a}
     <div class="snart"><b>Byreglene kommer snart</b><span>Reglene for Monaco blir lagt ut her så snart de er klare. Nye regler og endringer godkjennes av DDRS før de trer i kraft.</span></div>
   </div></section>
 
+  <section class="band wrap office" id="qa"><div class="in">
+    <div class="sechead"><div><h2>Spørsmål og svar</h2><p>Det folk oftest lurer på om Monaco</p></div></div>
+    <div class="qa">
+      <details><summary>Hvordan kommer jeg til Monaco?</summary><p>Skriv <code>/town spawn Monaco</code> i chatten på Skogliv, så kommer du rett til byen. <a href="#besok">Les mer om å besøke byen ›</a></p></details>
+      <details><summary>Hvordan får jeg borgerskap i Monaco?</summary><p>Det avhenger av om du er med i en by fra før. Er du ikke med i en by, eller vil forlate byen din, kontakter du Fyrste larzzern. Vil du beholde byen din, kan du bli diplomat fra byen din. <a href="#borgerskap">Se hvordan du skaffer borgerskap ›</a></p></details>
+      <details><summary>Hva koster borgerskap?</summary><p>Vil du beholde byen din og bli diplomat, er avgiften 850,-. For andre ordnes borgerskapet direkte med Fyrste larzzern.</p></details>
+      <details><summary>Kan jeg bygge mitt eget hus?</summary><p>Nei. I Monaco kjøper du ferdige eiendommer, og du velger blant eiendommene som er til salgs. Kjøp av eiendom behandles på Rådhuset.</p></details>
+      <details><summary>Hvem styrer Monaco?</summary><p>Monaco styres av Fyrste larzzern fra Rådhuset på Hovedøya.</p></details>
+      <details><summary>Hva betyr det at Monaco er en delstat i DDRS?</summary><p>Monaco ble en delstat i Den Demokratiske Republikken Sveits ved en avtale signert 16. desember 2026. Monaco har fullt selvstyre i egne saker som bygging, eiendom og utvidelse av byen, mens blant annet store avtaler og nye byregler må godkjennes av DDRS. <a href="#ddrs">Les om avtalen ›</a></p></details>
+      <details><summary>Hvilken ambassade er ansvarlig for meg?</summary><p>Det avhenger av hvilken by du kommer fra. <a href="#ansvar">Søk opp byen din ›</a></p></details>
+      <details><summary>Hvordan registrerer jeg en bedrift?</summary><p>Ta kontakt i Skoglivs Discord med navn, type, eier og adresse, så får bedriften et organisasjonsnummer i Bedriftsregisteret. Statlige etater må registreres av byeieren. <a href="bedriftsregisteret/index.html">Gå til Bedriftsregisteret ›</a></p></details>
+      <details><summary>Noen har ødelagt eller stjålet noe. Hva gjør jeg?</summary><p>Meld fra til Fyrste larzzern i Skoglivs Discord, så tar fyrsten saken.</p></details>
+      <details><summary>Hvordan kontakter jeg Monaco?</summary><p>Send en melding til Fyrste larzzern i Skoglivs Discord. <a href="#kontakt">Gå til Kontakt ›</a></p></details>
+    </div>
+  </div></section>
+
 </main>
 
 <footer class="wrap"><div class="in">
   <div class="fcols">
     <div><svg class="flag" data-flag aria-hidden="true" style="width:22px;height:44px;margin-bottom:12px"></svg><h4>Monaco</h4><p style="margin:0;max-width:34ch">Den offisielle nettsiden for Monaco, en moderne by og delstat i DDRS på Minecraft-serveren Skogliv.</p></div>
-    <div><h4>Om</h4><ul><li><a href="#radhuset">Rådhuset</a></li><li><a href="#ambassader">Ambassader</a></li><li><a href="#ddrs">Monaco og DDRS</a></li><li><a href="bedriftsregisteret/index.html">Bedriftsregisteret</a></li><li><a href="#kart">Kart</a></li><li><a href="#regler">Byens regler</a></li></ul></div>
+    <div><h4>Om</h4><ul><li><a href="#radhuset">Rådhuset</a></li><li><a href="#ambassader">Ambassader</a></li><li><a href="#ddrs">Monaco og DDRS</a></li><li><a href="bedriftsregisteret/index.html">Bedriftsregisteret</a></li><li><a href="#kart">Kart</a></li><li><a href="#regler">Byens regler</a></li><li><a href="#qa">Spørsmål og svar</a></li></ul></div>
     <div><h4>Tjenester</h4><ul><li><a href="#innbyggere">Innbyggere</a></li><li><a href="#besokende">Besøkende</a></li><li><a href="#besok">Besøk byen</a></li><li><a href="#ansvar">Ansvarlig ambassade</a></li></ul></div>
     <div><h4>Kontakt</h4><ul><li><a href="#kontakt">Kontakt oss</a></li><li><a href="https://discord.skogliv.no" target="_blank" rel="noopener">Skoglivs Discord</a></li><li><a href="#radhuset">Rådhuset</a></li></ul></div>
   </div>
@@ -535,7 +559,8 @@ const PAGES=[
   {t:'Bedriftsregisteret',d:'Skoglivs register, et samarbeid mellom Den Demokratiske Republikken Sveits og Monaco',h:'bedriftsregisteret/index.html',k:'bedriftsregister bedrifter bedrift butikk firma virksomhet register'},
   {t:'Monaco og DDRS',d:'Monaco er en delstat i Den Demokratiske Republikken Sveits',h:'#ddrs',k:'ddrs sveits avtale delstat demokratiske republikken keiser sundiin innlemmelse'},
   {t:'Kart',d:'Monaco på Skoglivs serverkart',h:'#kart',k:'kart map'},
-  {t:'Byens regler',d:'Byreglene kommer snart',h:'#regler',k:'regler lov'}
+  {t:'Byens regler',d:'Byreglene kommer snart',h:'#regler',k:'regler lov'},
+  {t:'Spørsmål og svar',d:'Svar på det folk oftest lurer på om Monaco',h:'#qa',k:'q&a qa spørsmål svar faq hjelp ofte stilte'}
 ];
 const SEVERDIGHETER=[
   {t:'Rådhuset',d:'Byens styre, med Fyrste larzzerns kontor',h:'#radhuset',k:'rådhus rådhuset fyrste kontor'},
@@ -566,6 +591,7 @@ function ddrsPage(){
   <section class="band wrap office"><div class="in">
     <dl class="facts" style="margin:0">
       <div><dt>Delstat i</dt><dd>Den Demokratiske Republikken Sveits</dd></div>
+      <div><dt>Avtalen signert</dt><dd>16. desember 2026</dd></div>
       <div><dt>Monaco representert ved</dt><dd>Fyrste larzzern</dd></div>
       <div><dt>DDRS representert ved</dt><dd>Keiser Sundiin</dd></div>
       <div><dt>Fiendebyer</dt><dd>DDRS fører en offentlig liste over fiendebyer</dd></div>
@@ -614,7 +640,7 @@ function omPage(){
     <dl class="facts" style="margin:0">
       <div><dt>Server</dt><dd>Skogliv</dd></div>
       <div><dt>Styres av</dt><dd>Fyrste larzzern</dd></div>
-      <div><dt>Delstat i</dt><dd>Den Demokratiske Republikken Sveits (DDRS)</dd></div>
+      <div><dt>Delstat i</dt><dd>Den Demokratiske Republikken Sveits (DDRS), siden 16. desember 2026</dd></div>
       <div><dt>Byggestil</dt><dd>Monacos egen</dd></div>
       <div><dt>Eiendom</dt><dd>Du kjøper ferdige eiendommer, du bygger ikke selv</dd></div>
       <div><dt>Ambassader</dt><dd>Skogholm, Sommervalley og Las Palmas</dd></div>
