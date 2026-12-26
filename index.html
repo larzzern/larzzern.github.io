@@ -206,6 +206,12 @@ footer a:hover{color:#d7b06a}
 .brfeat img{width:100%;max-width:240px;justify-self:center}
 .brfeat p{color:var(--soft);margin:10px 0 20px;max-width:60ch}
 @media(max-width:700px){.brfeat{grid-template-columns:minmax(0,1fr)}.brfeat img{max-width:160px;grid-row:1}}
+.rhead{font-size:1.125rem;margin:0 0 14px}
+.rules{list-style:none;counter-reset:r;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.rules li{counter-increment:r;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px 20px;display:grid;gap:4px;align-content:start}
+.rules li::before{content:"§ " counter(r);color:var(--red);font-weight:500;font-size:.875rem}
+.rules b{font-weight:500}.rules span{color:var(--soft)}
+.rnote{color:var(--soft);margin:16px 0 0;font-size:.9375rem}
 .qa{display:grid;gap:10px;max-width:860px}
 .qa details{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:0 18px}
 .qa summary{cursor:pointer;list-style:none;padding:16px 28px 16px 0;font-weight:500;position:relative}
@@ -277,7 +283,7 @@ footer a:hover{color:#d7b06a}
     <div class="svc">
       <article class="s"><div class="ic"><svg viewBox="0 0 24 24" style="width:24px;height:24px;stroke:var(--golddk);fill:none;stroke-width:1.8"><path d="M12 3l-6 9h4l-5 7h14l-5-7h4zM12 19v3"/></svg></div><h3>Ambassaden i Skogholm</h3><p>Monacos ambassade i Skogholm.</p><div class="meta"><span>Skogholm</span><a href="#skogholm">Åpne siden ›</a></div></article>
       <article class="s"><div class="ic flagic"><svg class="flag" data-flag="sv" role="img" aria-label="Sommervalleys flagg"></svg></div><h3>Ambassaden i Sommervalley</h3><p>Monacos ambassade i Sommervalley.</p><div class="meta"><span>Sommervalley</span><a href="#sommervalley">Åpne siden ›</a></div></article>
-      <article class="s"><div class="ic"><svg viewBox="0 0 24 24" style="width:24px;height:24px;stroke:var(--golddk);fill:none;stroke-width:1.8"><path d="M5 21V4M5 4h12l-2 4 2 4H5"/></svg></div><h3>Ambassaden i Las Palmas</h3><p>Et lite bygg med informasjon om borgerskap. Saker kan ikke tas opp her.</p><div class="meta"><span>Las Palmas</span><a href="#laspalmas">Åpne siden ›</a></div></article>
+      <article class="s"><div class="ic flagic"><svg class="flag" data-flag="lp" role="img" aria-label="Las Palmas' flagg"></svg></div><h3>Ambassaden i Las Palmas</h3><p>Et lite bygg med informasjon om borgerskap. Las Palmas er også en del av DDRS. Saker kan ikke tas opp her.</p><div class="meta"><span>Las Palmas</span><a href="#laspalmas">Åpne siden ›</a></div></article>
       <article class="s"><div class="ic"><svg viewBox="0 0 24 24" style="width:24px;height:24px;stroke:var(--golddk);fill:none;stroke-width:1.8"><path d="M5 21V4M5 4h12l-2 4 2 4H5"/></svg></div><h3>Åpne en ambassade</h3><p>Representerer du en annen by og vil åpne ambassade hos Monaco? Ambassader til Monaco ligger i DDRS. Ta kontakt med DDRS eller Monacos ledelse. Byer på DDRS' liste over fiendebyer kan ikke åpne ambassade.</p><div class="meta"><span>Forvaltes av DDRS</span><a href="#kontakt">Søk ›</a></div></article>
     </div>
   </div></section>
@@ -293,7 +299,14 @@ footer a:hover{color:#d7b06a}
 
   <section class="band wrap" id="regler"><div class="in">
     <div class="sechead"><div><h2>Byens regler</h2><p>Gjelder for alle innbyggere og besøkende</p></div></div>
-    <div class="snart"><b>Byreglene kommer snart</b><span>Reglene for Monaco blir lagt ut her så snart de er klare. Nye regler og endringer godkjennes av DDRS før de trer i kraft.</span></div>
+    <h3 class="rhead">Eiendom og bygging</h3>
+    <ol class="rules">
+      <li><b>Ikke utvid øya uten tillatelse</b><span>Du kan ikke gjøre øya di større uten tillatelse fra byledelsen.</span></li>
+      <li><b>Bygg bare på din egen øy</b><span>Det er ikke lov å bygge utenfor øya di eller chunkene du har fått tildelt.</span></li>
+      <li><b>Virksomhet krever tillatelse</b><span>Vil du drive en butikk eller annen virksomhet, må du ha tillatelse fra byledelsen.</span></li>
+      <li><b>Byledelsen skal vite hvem som bor hos deg</b><span>Det er ikke lov å ha noen boende på øya di uten at byledelsen vet om det.</span></li>
+    </ol>
+    <p class="rnote">Dette er noen av reglene. Flere regler kommer. Nye regler og endringer godkjennes av DDRS før de trer i kraft.</p>
   </div></section>
 
   <section class="band wrap office" id="qa"><div class="in">
@@ -302,7 +315,8 @@ footer a:hover{color:#d7b06a}
       <details><summary>Hvordan kommer jeg til Monaco?</summary><p>Skriv <code>/town spawn Monaco</code> i chatten på Skogliv, så kommer du rett til byen. <a href="#besok">Les mer om å besøke byen ›</a></p></details>
       <details><summary>Hvordan får jeg borgerskap i Monaco?</summary><p>Det avhenger av om du er med i en by fra før. Er du ikke med i en by, eller vil forlate byen din, kontakter du Fyrste larzzern. Vil du beholde byen din, kan du bli diplomat fra byen din. <a href="#borgerskap">Se hvordan du skaffer borgerskap ›</a></p></details>
       <details><summary>Hva koster borgerskap?</summary><p>Vil du beholde byen din og bli diplomat, er avgiften 850,-. For andre ordnes borgerskapet direkte med Fyrste larzzern.</p></details>
-      <details><summary>Kan jeg bygge mitt eget hus?</summary><p>Nei. I Monaco kjøper du ferdige eiendommer, og du velger blant eiendommene som er til salgs. Kjøp av eiendom behandles på Rådhuset.</p></details>
+      <details><summary>Kan jeg bygge mitt eget hus?</summary><p>Ja. Du kan kjøpe en privat øy og bygge selv, eller kjøpe et ferdig hus som noen bygger for deg. Kjøp av eiendom behandles på Rådhuset. <a href="#regler">Se reglene for eiendom ›</a></p></details>
+      <details><summary>Hva kan jeg gjøre på øya mi?</summary><p>Du kan bygge fritt på øya di og i chunkene du har fått. Du trenger tillatelse fra byledelsen for å utvide øya eller drive virksomhet, som en butikk. Byledelsen skal også vite om alle som bor på øya di. <a href="#regler">Se alle reglene ›</a></p></details>
       <details><summary>Hvem styrer Monaco?</summary><p>Monaco styres av Fyrste larzzern fra Rådhuset på Hovedøya.</p></details>
       <details><summary>Hva betyr det at Monaco er en delstat i DDRS?</summary><p>Monaco ble en delstat i Den Demokratiske Republikken Sveits ved en avtale signert 16. desember 2026. Monaco har fullt selvstyre i egne saker som bygging, eiendom og utvidelse av byen, mens blant annet store avtaler og nye byregler må godkjennes av DDRS. <a href="#ddrs">Les om avtalen ›</a></p></details>
       <details><summary>Hvilken ambassade er ansvarlig for meg?</summary><p>Det avhenger av hvilken by du kommer fra. <a href="#ansvar">Søk opp byen din ›</a></p></details>
@@ -331,7 +345,10 @@ const FC={G:'#e1aa27',o:'#bf8418',R:'#8a1010',W:'#efeee9'};
 const flagRects=(ox,oy,p,F=FLAG,C=FC)=>F.map((row,y)=>[...row].map((c,x)=>`<rect x="${ox+x*p}" y="${oy+y*p}" width="${p+.3}" height="${p+.3}" fill="${C[c]}"/>`).join('')).join('');
 const SVFLAG=['GGGGGGGGGGGGGGGGGGGG','GGGGGGGGGGGGGGGGGGGG','GGGGGGWGGGGGGWGGGGGG','GGGGGGWGGGGGGWGGGGGG','WGGGGWWWGGGGWWWGGGGW','WGGGGWWWGGGGWWWGGGGW','WWGGWWWWWGGWWWWWGGWW','WWWWWWWWWWWWWWWWWWWW','WWWWWWWWWTTWWWWWWWWW','WWWWWWWWTTTTWWWWWWWW','WWWWWWWWTTTTWWWWWWWW','WWWWWWWTTTTTTWWWWWWW','WWWWTTWTTTTTTWTTWWWW','WWWTTTTTTTTTTTTTTWWW','WWWWTTTTTGGTTTTTWWWW','WWTWTTTGGGGGGTTTWTWW','WTTTTTGGGGGGGGTTTTTW','WTTTTGGGGGGGGGGTTTTW','WWTTTGGGGGGGGGGTTTWW','WWWTGGGGGGGGGGGGTWWW','WWWTGGGGGGGGGGGGTWWW','WWTTTGGGGGGGGGGTTTWW','WTTTTGGGGGGGGGGTTTTW','WTTTTTGGGGGGGGTTTTTW','WWTWTTTGGGGGGTTTWTWW','WWWWTTTTTGGTTTTTWWWW','WWWTTTTTTTTTTTTTTWWW','WWWWTTWTTTTTTWTTWWWW','WWWWWWWTTTTTTWWWWWWW','WWWWWWWWTTTTWWWWWWWW','WWWWWWWWTTTTWWWWWWWW','WWWWWWWWWTTWWWWWWWWW','WWWWWWWWWWWWWWWWWWWW','WWGGWWWWWGGWWWWWGGWW','WGGGGWWWGGGGWWWGGGGW','WGGGGWWWGGGGWWWGGGGW','GGGGGGWGGGGGGWGGGGGG','GGGGGGWGGGGGGWGGGGGG','GGGGGGGGGGGGGGGGGGGG','GGGGGGGGGGGGGGGGGGGG'];
 const SVC={G:'#e1aa27',W:'#efeee9',T:'#2a9a9e'};
-const paintFlags=root=>root.querySelectorAll('[data-flag]').forEach(x=>{const sv=x.dataset.flag==='sv',F=sv?SVFLAG:FLAG;x.setAttribute('viewBox','0 0 20 '+F.length);x.setAttribute('shape-rendering','crispEdges');x.innerHTML=flagRects(0,0,1,F,sv?SVC:FC);});
+const LPFLAG=['BBBBBBBBBBBBBBBBBBBB', 'BBBBBBBBBBBBBBBBBBBB', 'BBBBBBBBBBBBBBBBBBBB', 'BBBBBBBBBBBBBBBBBBBB', 'BBBBBBBBBBBBBBBBBBBB', 'BBBBBBBBBBBBBBBBBBBB', 'BBBBBBBBBBBBBBBBBBBB', 'BBBBBBBBBBBBBBBBBBBB', 'BBBBBBBBBBBBBBBBBBBB', 'BBBBBBBBBBBBBBBBBBBB', 'BBBBBBBBBBBBBBBBBBBB', 'BBBBBBBBBGGBBBBBBBBB', 'BBBBGGBBGGGGBBGGBBBB', 'BBBGGGGBGGGGBGGGGBBB', 'BBBBGGGGGGGGGGGGBBBB', 'BBGBGGGGGGGGGGGGBGBB', 'BGGGGGGGGGGGGGGGGGGB', 'BGGGGGGGGGGGGGGGGGGB', 'BBGGGGGGGGGGGGGGGGBB', 'BBBBGGGGGGGGGGGGBBBB', 'BBBBGGGGGGGGGGGGBBBB', 'YYGGGGGGGGGGGGGGGGYY', 'YGGGGGGGGGGGGGGGGGGY', 'YGGGGGGGGGGGGGGGGGGY', 'YYGYGGGGGGGGGGGGYGYY', 'YYYYGGGGGGGGGGGGYYYY', 'YYYGGGGNGGGGYGGGGYYY', 'YYYNGGNNGGGGYYGGYYYY', 'YYNNNNNNNGGYYYYYYYYY', 'YYNNNNNNNYYYYYYYYYYY', 'YNNNNNNNYYYYYYYYYYYY', 'YNNNNNNNYYYYYYYYYYYY', 'NNNNNNNYYYYYYYYYYYYY', 'NNNNNNNYYYYYYYYYYYYY', 'NNNNNNYYYYYYYYYYYYYY', 'NNNNNNYYYYYYYYYYYYYY', 'NNNNNYYYYYYYYYYYYYYY', 'NNNNNYYYYYYYYYYYYYYY', 'NNNNYYYYYYYYYYYYYYYY', 'NNNNYYYYYYYYYYYYYYYY'];
+const LPC={Y:'#fed83d',B:'#3ab3da',N:'#835432',G:'#5e7c16'};
+const HOSTF={sv:[SVFLAG,SVC],lp:[LPFLAG,LPC]};
+const paintFlags=root=>root.querySelectorAll('[data-flag]').forEach(x=>{const [F,C]=HOSTF[x.dataset.flag]||[FLAG,FC];x.setAttribute('viewBox','0 0 20 '+F.length);x.setAttribute('shape-rendering','crispEdges');x.innerHTML=flagRects(0,0,1,F,C);});
 paintFlags(document);
 const icons={
   home:'<path d="M3 11l9-7 9 7v9H3z"/><path d="M9 20v-6h6v6"/>',
@@ -345,7 +362,7 @@ const icons={
 };
 const S=[
   {t:'Hvilken ambassade er ansvarlig for meg?',d:'Søk opp byen din og se hvilken av Monacos ambassader som er ansvarlig for deg.',c:['innbyggere','besokende'],i:'search',k:'ambassade ansvarlig by søk',m:'Svar med en gang',h:'#ansvar',a:'Søk opp byen din ›'},
-  {t:'Kjøp eiendom',d:'Kjøp en ferdig eiendom i Monaco. Du kan ikke bygge selv, men velge blant eiendommene som er til salgs.',c:['innbyggere'],i:'home',k:'eiendom kjøp hus bolig leilighet tomt',m:'Behandles på Rådhuset'},
+  {t:'Kjøp eiendom',d:'Kjøp en privat øy i Monaco og bygg selv, eller kjøp et ferdig hus som noen bygger for deg.',c:['innbyggere'],i:'home',k:'eiendom kjøp hus bolig leilighet tomt øy privat øy bygge selv',m:'Behandles på Rådhuset'},
   {t:'Skaff borgerskap',d:'Slik får du borgerskap i Monaco. Hvordan avhenger av om du er med i en by fra før.',c:['innbyggere'],i:'id',k:'borgerskap borger skaff innbygger statsborger diplomat',m:'Åpen for alle',h:'#borgerskap',a:'Slik gjør du ›'},
   {t:'Bedriftsregisteret',d:'Skoglivs register over bedrifter og etater, et samarbeid mellom Den Demokratiske Republikken Sveits og Monaco.',c:['innbyggere','besokende'],i:'shop',k:'bedrift bedriftsregister bedriftsregisteret registrer butikk firma virksomhet organisasjonsnummer sveits',m:'Skoglivs register',h:'bedriftsregisteret/index.html',a:'Åpne registeret ›'},
   {t:'Besøk byen',d:'Kom på besøk til Monaco i Skogliv. Én kommando tar deg rett til byen.',c:['besokende'],i:'map',k:'besøk besøke turist spawn town',m:'Åpen for alle',h:'#besok',a:'Slik kommer du hit ›'},
@@ -369,8 +386,8 @@ const E={
     adr:'Opebistangata',pre:'i',hostFlag:'sv',
     inne:{lobby:{src:'sv-inne.webp',w:1167,h:663,alt:'Resepsjonen i ambassaden i Sommervalley, med skranke og sittegrupper',cap:'Resepsjonen'},mote:{src:'sv-mote.webp',w:1837,h:929,alt:'Møterom med langt hvitt bord, stoler langs bordet og Monacos flagg til venstre',cap:'Møterommet'}},vei:['Skriv <code>/warp Sommervalley</code>','Gå rett frem og til venstre opp trappen.','Gå derfra to leiligheter frem til du ser Monacos flagg og et stort skilt.']},
   laspalmas:{place:'Las Palmas',img:'las-palmas.webp',w:1352,h:800,alt:'Et lite rosa trebygg med skiltet «Monacos Ambassade» og Monacos bannere ved døren, under kirsebærtrær i Las Palmas',
-    adr:'Ukjent adresse',pre:'på',ansvarlig:"Den Demokratiske Republikken Sveits' ambassade i Las Palmas",
-    info:'Dette er et lite bygg med skilt om hvordan du skaffer borgerskap i Monaco. Saker kan dessverre ikke tas opp her. Har du en sak, ta kontakt med Den Demokratiske Republikken Sveits\' ambassade i Las Palmas.',
+    adr:'Ukjent adresse',pre:'på',hostFlag:'lp',ansvarlig:"Den Demokratiske Republikken Sveits' ambassade i Las Palmas",
+    info:'Las Palmas er, akkurat som Monaco, en del av Den Demokratiske Republikken Sveits. Dette er et lite bygg med skilt om hvordan du skaffer borgerskap i Monaco. Saker kan dessverre ikke tas opp her. Har du en sak, ta kontakt med Den Demokratiske Republikken Sveits\' ambassade i Las Palmas.',
     svcs:[['Informasjon om borgerskap','Skiltene i bygget forklarer hvordan du skaffer borgerskap i Monaco.','id'],['Saker tas ikke opp her','Saker for Las Palmas tas av Den Demokratiske Republikken Sveits\' ambassade i Las Palmas.','alert']],
     vei:['Skriv <code>/town spawn Las_Palmas</code>','Snu deg rundt og gå litt frem.','Følg stien til høyre helt til du ser et rosa trebygg markert med Monacos flagg, slik som på bildet.']}
 };
@@ -520,7 +537,7 @@ function radhusPage(){
     <div class="sechead"><div><h2>Dette skjer på Rådhuset</h2><p>Rådhuset tar seg av byens viktigste saker</p></div></div>
     <div class="svc">
       <article class="s"><div class="ic"><svg viewBox="0 0 24 24">${icons.crown}</svg></div><h3>Fyrstens kontor</h3><p>Fyrste larzzern har sitt kontor her og har det siste ordet i alle saker om byen.</p></article>
-      <article class="s"><div class="ic"><svg viewBox="0 0 24 24">${icons.home}</svg></div><h3>Kjøp av eiendom</h3><p>I Monaco kjøper du ferdige eiendommer. Kjøp av eiendom behandles på Rådhuset.</p></article>
+      <article class="s"><div class="ic"><svg viewBox="0 0 24 24">${icons.home}</svg></div><h3>Kjøp av eiendom</h3><p>I Monaco kan du kjøpe en privat øy og bygge selv, eller kjøpe et ferdig hus. Kjøp av eiendom behandles på Rådhuset.</p></article>
       <article class="s"><div class="ic"><svg viewBox="0 0 24 24">${icons.map}</svg></div><h3>Ambassader</h3><p>Rådhuset har ansvar for Monacos ambassader i Skogholm, Sommervalley og Las Palmas.</p></article>
     </div>
   </div></section>
@@ -559,7 +576,7 @@ const PAGES=[
   {t:'Bedriftsregisteret',d:'Skoglivs register, et samarbeid mellom Den Demokratiske Republikken Sveits og Monaco',h:'bedriftsregisteret/index.html',k:'bedriftsregister bedrifter bedrift butikk firma virksomhet register'},
   {t:'Monaco og DDRS',d:'Monaco er en delstat i Den Demokratiske Republikken Sveits',h:'#ddrs',k:'ddrs sveits avtale delstat demokratiske republikken keiser sundiin innlemmelse'},
   {t:'Kart',d:'Monaco på Skoglivs serverkart',h:'#kart',k:'kart map'},
-  {t:'Byens regler',d:'Byreglene kommer snart',h:'#regler',k:'regler lov'},
+  {t:'Byens regler',d:'Regler for eiendom og bygging i Monaco',h:'#regler',k:'regler lov øy bygge utvide butikk virksomhet chunks bo'},
   {t:'Spørsmål og svar',d:'Svar på det folk oftest lurer på om Monaco',h:'#qa',k:'q&a qa spørsmål svar faq hjelp ofte stilte'}
 ];
 const SEVERDIGHETER=[
@@ -594,6 +611,7 @@ function ddrsPage(){
       <div><dt>Avtalen signert</dt><dd>16. desember 2026</dd></div>
       <div><dt>Monaco representert ved</dt><dd>Fyrste larzzern</dd></div>
       <div><dt>DDRS representert ved</dt><dd>Keiser Sundiin</dd></div>
+      <div><dt>Også en del av DDRS</dt><dd>Las Palmas</dd></div>
       <div><dt>Fiendebyer</dt><dd>DDRS fører en offentlig liste over fiendebyer</dd></div>
     </dl>
     <a class="back" href="#om">‹ Tilbake til Om byen</a>
@@ -642,7 +660,7 @@ function omPage(){
       <div><dt>Styres av</dt><dd>Fyrste larzzern</dd></div>
       <div><dt>Delstat i</dt><dd>Den Demokratiske Republikken Sveits (DDRS), siden 16. desember 2026</dd></div>
       <div><dt>Byggestil</dt><dd>Monacos egen</dd></div>
-      <div><dt>Eiendom</dt><dd>Du kjøper ferdige eiendommer, du bygger ikke selv</dd></div>
+      <div><dt>Eiendom</dt><dd>Privat øy du bygger på selv, eller et ferdig hus bygget for deg</dd></div>
       <div><dt>Ambassader</dt><dd>Skogholm, Sommervalley og Las Palmas</dd></div>
       <div><dt>Serverdigheter</dt><dd>Rådhuset, Fyret, Kumlokket, Monacobrua, Froskedammen og Monacoportalen</dd></div>
       <div><dt>Flagg</dt><dd>Rødt på venstre halvdel og hvitt på høyre</dd></div>
